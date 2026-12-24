@@ -1,9 +1,8 @@
-
 <div align="center">
 
 # AdminPanel
 
-### Modern, Lightweight & Responsive Admin Dashboard Template
+### Free Tailwind CSS Admin Dashboard Template
 
 A free and open-source admin dashboard template built with
 HTML5, Tailwind CSS v4, and Vanilla JavaScript.
@@ -21,8 +20,6 @@ HTML5, Tailwind CSS v4, and Vanilla JavaScript.
 [Customization](#customization) ·
 [Support](#support-the-project)
 
-[![Support via Saweria](https://img.shields.io/badge/Support%20via-Saweria-FFA500?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://saweria.co/widgets/qr?streamKey=1f1a1887a6364edbf03bec477e6b193b)
-
 </div>
 
 ---
@@ -31,34 +28,11 @@ HTML5, Tailwind CSS v4, and Vanilla JavaScript.
 
 ![AdminPanel Dashboard](docs/screenshots/dashboard-light.png)
 
-AdminPanel is a modern, lightweight, and responsive admin
-dashboard template designed to help developers build
-administrative interfaces without starting from scratch.
+AdminPanel is a free, responsive admin dashboard template created by [NgulikLab](https://nguliklab.com) for developers who want to build administrative interfaces without starting from scratch.
 
-Built with Tailwind CSS v4 and Vanilla JavaScript, AdminPanel
-provides a modular design system, reusable UI components,
-interactive dashboard widgets, and ready-to-use page templates.
+Built with HTML5, Tailwind CSS v4, and Vanilla JavaScript, it includes reusable UI components, interactive charts, a modular design system, and starter pages. No React, Vue, Angular, or jQuery is required.
 
-Unlike many admin dashboard templates that require a
-JavaScript framework, AdminPanel is designed to work
-without React, Vue, Angular, or jQuery.
-
-The compiled distribution can be used directly with a
-static web server, without installing Node.js or running
-a frontend build process.
-
-AdminPanel is suitable for:
-
-- Administrative dashboards
-- Content management systems
-- School management systems
-- Inventory management systems
-- E-commerce administration
-- Customer relationship management
-- Internal business applications
-- Laravel-based applications
-- PHP-based applications
-- Personal and commercial projects
+The compiled template runs on a static web server without a frontend build step. Use it as a starting point for internal business tools, school management systems, inventory applications, e-commerce administration, or other personal and commercial projects.
 
 ---
 
@@ -126,7 +100,7 @@ AdminPanel is suitable for:
 - Radio buttons
 - Toggle switches
 - Input groups
-- File uploads
+- File input controls
 - Image previews
 - Password visibility toggle
 - Password strength indicator
@@ -281,8 +255,7 @@ AdminPanel provides two installation methods.
 Recommended for users who want to use the template
 without modifying its Tailwind CSS source.
 
-1. Download the distribution package from GitHub Releases,
-   when available.
+1. Download the distribution package from [GitHub Releases](https://github.com/nguliklab/tailwind-admin-dashboard/releases), when available.
 2. Extract the ZIP file.
 3. Open the extracted directory.
 4. Serve the directory using a static web server.
@@ -318,19 +291,17 @@ or extend AdminPanel.
 
 #### Step 1 — Clone the Repository
 
-Copy the repository URL from the GitHub Code menu.
+Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/nguliklab/tailwind-admin-dashboard.git
 ```
 
 Enter the project directory.
 
 ```bash
-cd admin-template
+cd tailwind-admin-dashboard
 ```
-
-Adjust the directory name if necessary.
 
 #### Step 2 — Install Dependencies
 
@@ -389,7 +360,7 @@ You can now start customizing AdminPanel.
 ## Project Structure
 
 ```text
-admin-template/
+tailwind-admin-dashboard/
 │
 ├── assets/
 │   ├── css/
@@ -412,6 +383,7 @@ admin-template/
 │       └── lucide/
 │
 ├── docs/
+│   ├── screenshots/
 │   ├── installation.md
 │   ├── components.md
 │   ├── customization.md
@@ -479,164 +451,31 @@ the source repository.
 
 ## Component Usage
 
-AdminPanel provides reusable semantic components
-to simplify interface development.
-
-### Buttons
+Use semantic component classes to keep interfaces consistent across light and dark modes.
 
 ```html
-<button type="button" class="btn ui-primary">
-    Save Changes
-</button>
-
-<button type="button" class="btn ui-secondary btn-outline">
-    Cancel
-</button>
-
-<button type="button" class="btn ui-danger">
-    Delete
-</button>
+<button type="button" class="btn ui-primary">Save Changes</button>
+<button type="button" class="btn ui-secondary btn-outline">Cancel</button>
+<span class="badge ui-success">Active</span>
 ```
 
-Available semantic variants:
-
-- `ui-primary`
-- `ui-secondary`
-- `ui-success`
-- `ui-warning`
-- `ui-danger`
-- `ui-info`
-
-### Badges
-
-```html
-<span class="badge ui-success">
-    Active
-</span>
-
-<span class="badge ui-warning">
-    Pending
-</span>
-
-<span class="badge ui-danger">
-    Inactive
-</span>
-```
-
-### Alerts
-
-```html
-<div class="alert ui-success" role="status">
-
-    <div class="alert-content">
-
-        <p class="alert-title">
-            Success
-        </p>
-
-        <p class="alert-description">
-            Your changes have been saved.
-        </p>
-
-    </div>
-
-</div>
-```
-
-### Form Controls
-
-```html
-<div class="form-field">
-
-    <label for="email" class="form-label">
-        Email Address
-    </label>
-
-    <input
-        type="email"
-        id="email"
-        name="email"
-        class="form-input"
-        placeholder="name@example.com"
-        required
-    >
-
-</div>
-```
-
-### Toast Notifications
+Reusable JavaScript controllers provide interactive behavior:
 
 ```javascript
 ToastManager.success('Changes saved successfully.');
-
-ToastManager.error('Something went wrong.');
-
-ToastManager.warning('Please review your information.');
-
-ToastManager.info('You have a new notification.');
-```
-
-### Theme Management
-
-```javascript
-ThemeManager.setTheme('light');
-
 ThemeManager.setTheme('dark');
-
-ThemeManager.setTheme('system');
-```
-
-### Appearance Settings
-
-```javascript
 AppearanceManager.set('density', 'compact');
-
-AppearanceManager.set('contentWidth', 'contained');
-
-AppearanceManager.reset();
 ```
 
-### Lucide Icons
-
-```html
-<i data-lucide="layout-dashboard"></i>
-
-<i data-lucide="users"></i>
-
-<i data-lucide="settings"></i>
-```
-
-Refresh icons after inserting dynamic HTML:
-
-```javascript
-window.lucide?.createIcons();
-```
-
-Load the corresponding JavaScript controllers before
-using their APIs.
-
-For additional examples, see the component documentation.
+Load the corresponding controllers before calling their APIs. See the [Component Documentation](docs/components.md) for form controls, alerts, modals, icons, and additional examples.
 
 ---
 
 ## Customization
 
-### Design Tokens
+Edit `src/input.css` to customize design tokens, typography, theme colors, and layout dimensions. Reusable component styles are located in `src/components/`.
 
-The primary design tokens are defined in:
-
-```text
-src/input.css
-```
-
-AdminPanel uses semantic design tokens to maintain
-visual consistency across different components
-and color modes.
-
-### Primary Color
-
-The primary color palette can be customized
-inside the Tailwind CSS `@theme` configuration.
+For example, update the existing primary color tokens in the Tailwind `@theme` block:
 
 ```css
 @theme {
@@ -646,64 +485,13 @@ inside the Tailwind CSS `@theme` configuration.
 }
 ```
 
-Update the complete primary color scale and related
-semantic tokens to maintain visual consistency.
-
-### Theme Colors
-
-Light mode variables are defined inside `:root`.
-
-Dark mode variables are defined inside `.dark`.
-
-Use semantic utility classes whenever possible.
-
-```html
-<div class="bg-surface border border-line text-content">
-
-    <h2 class="text-content">
-        Dashboard Card
-    </h2>
-
-    <p class="text-content-muted">
-        Card description
-    </p>
-
-</div>
-```
-
-### Layout Dimensions
-
-Default layout dimensions:
-
-```css
---spacing-sidebar: 256px;
-
---spacing-sidebar-collapsed: 72px;
-
---spacing-navbar: 64px;
-```
-
-These values can be adjusted according to
-your application requirements.
-
-### Typography
-
-AdminPanel uses Inter as its default font.
-
-Font files are stored locally in:
-
-```text
-assets/fonts/
-```
-
-### Rebuild the Stylesheet
-
-After modifying Tailwind CSS source files
-or adding new utility classes, run:
+Update the remaining palette and related semantic tokens for consistent results. Rebuild the stylesheet after changing source styles or adding utility classes:
 
 ```bash
 npm run build
 ```
+
+Avoid editing the generated `assets/css/style.css` directly. See the [Customization Guide](docs/customization.md) for branding, sidebar dimensions, typography, and theme configuration.
 
 ---
 
@@ -740,8 +528,9 @@ A typical Laravel integration may involve:
 - Implementing authentication and authorization.
 - Adding server-side validation and CSRF protection.
 
-AdminPanel does not include a Laravel application
-or any other backend implementation.
+AdminPanel does not include a Laravel application or any other backend implementation.
+
+If you are new to backend development, the PHP and Laravel tutorials on [NgulikLab](https://nguliklab.com) can help you build the foundations needed to turn a static template into a working application.
 
 ---
 
@@ -860,26 +649,7 @@ the requirements of your application.
 
 ## Roadmap
 
-### Core Template
-
-- [x] Project initialization
-- [x] Tailwind CSS design system
-- [x] Responsive dashboard layout
-- [x] Collapsible sidebar
-- [x] Navbar and dropdowns
-- [x] Dashboard statistics
-- [x] Interactive charts
-- [x] Reusable data tables
-- [x] Buttons, badges, and alerts
-- [x] Form components
-- [x] Modal dialogs
-- [x] Toast notifications
-- [x] Authentication page templates
-- [x] Error and system pages
-- [x] Light and dark modes
-- [x] Appearance settings
-- [x] Documentation
-- [x] Release packaging
+See the [Changelog](CHANGELOG.md) for completed work and version history.
 
 ### Future Development
 
@@ -1002,39 +772,13 @@ as a replacement for server-side validation.
 
 ## Support the Project
 
-AdminPanel is free and open-source.
+If AdminPanel saves you time or helps you learn frontend development, consider starring the repository, sharing it with other developers, reporting issues, or contributing improvements.
 
-If this project helps you save development time,
-learn frontend development, or build your own
-application, consider supporting its development.
+You can also support ongoing maintenance and the development of new templates with a voluntary donation through my [Saweria profile (diongz)](https://saweria.co/diongz).
 
-You can support AdminPanel by:
+[![Donate via Saweria](https://img.shields.io/badge/Donate%20via-Saweria-FFA500?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://saweria.co/diongz)
 
-- Giving this repository a star.
-- Sharing the project with other developers.
-- Reporting bugs and suggesting improvements.
-- Contributing code or documentation.
-- Making a voluntary donation.
-
-Your support helps maintain the project,
-improve existing components, and develop
-new features.
-
-<div align="center">
-
-### Buy Me a Coffee
-
-If you find AdminPanel useful, you can support
-its continued development through Saweria.
-
-[![Donate via Saweria](https://img.shields.io/badge/Donate%20via-Saweria-FFA500?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://saweria.co/widgets/qr?streamKey=1f1a1887a6364edbf03bec477e6b193b)
-
-Every contribution is appreciated.
-
-Donations are completely optional and do not
-affect your rights under the MIT License.
-
-</div>
+Donations are optional and do not affect your rights under the MIT License. Thank you for supporting open-source development.
 
 ---
 
@@ -1059,7 +803,7 @@ for creating and maintaining these tools.
 AdminPanel is released under the
 [MIT License](LICENSE).
 
-Copyright (c) 2026 AdminPanel Contributors.
+See the [LICENSE](LICENSE) file for the original copyright notice.
 
 You are free to use, modify, and distribute
 AdminPanel for personal and commercial projects,
@@ -1077,17 +821,11 @@ for additional information.
 
 ---
 
-## Author
+## About the Author
 
-Developed and maintained by **NgulikLab**.
+AdminPanel is developed and maintained by NgulikLab, an educational website focused on programming, technology, productivity, and practical digital skills.
 
-NgulikLab is an educational platform focused on
-technology, programming, productivity, and
-practical digital skills.
-
-Website:
-
-[https://nguliklab.com](https://nguliklab.com)
+The project brings together reusable frontend patterns and practical examples that developers can study, customize, and build upon.
 
 ---
 
@@ -1097,15 +835,7 @@ Website:
 
 Free. Lightweight. Responsive. Developer Friendly.
 
-Made for developers, by developers.
-
-If you find this project useful, consider giving
-the repository a star.
-
-[NgulikLab](https://nguliklab.com) ·
-[MIT License](LICENSE) ·
-[Support via Saweria](https://saweria.co/diongz)
-
-Copyright © 2026 AdminPanel
+[MIT License](LICENSE) · [Report an Issue](https://github.com/nguliklab/tailwind-admin-dashboard/issues) · [Support via Saweria](https://saweria.co/diongz)
 
 </div>
+
