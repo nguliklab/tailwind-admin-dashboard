@@ -29,6 +29,8 @@ HTML5, Tailwind CSS v4, and Vanilla JavaScript.
 
 ## Overview
 
+![AdminPanel Dashboard](docs/screenshots/dashboard-light.png)
+
 AdminPanel is a modern, lightweight, and responsive admin
 dashboard template designed to help developers build
 administrative interfaces without starting from scratch.
