@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sign in to AdminPanel.">
+
+    <title>Login | AdminPanel</title>
+
+    <script>
+        (() => {
+            let theme;
+
+            try {
+                theme = localStorage.getItem(
+                    'admin-template-theme'
+                );
+            } catch {}
+
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia(
+                    '(prefers-color-scheme: dark)'
+                ).matches ? 'dark' : 'light';
+            }
+
+            document.documentElement.classList.toggle(
+                'dark',
+                theme === 'dark'
+            );
+        })();
+    </script>
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+    <main id="main-content"
+          class="auth-layout"
+          tabindex="-1">
+
+        <a href="../index.html"
+           class="auth-back">
+
+            <i data-lucide="arrow-left"
+               class="size-4"></i>
+
+            Dashboard
+
+        </a>
+
+        <button type="button"
+                class="auth-theme-toggle navbar-icon-button"
+                data-theme-toggle
+                aria-label="Switch theme"
+                aria-pressed="false">
+
+            <i data-lucide="moon"
+               class="size-5"></i>
+
+        </button>
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <!-- Brand -->
+
+                <div class="auth-brand">
+
+                    <div class="auth-logo">A</div>
+
+                    <span class="auth-brand-name">
+                        AdminPanel
+                    </span>
+
+                </div>
+
+                <!-- Header -->
+
+                <div class="auth-header">
+
+                    <h1 class="auth-title">
+                        Welcome back
+                    </h1>
+
+                    <p class="auth-description">
+                        Sign in to access your dashboard.
+                    </p>
+
+                </div>
+
+                <!-- Login Form -->
+
+                <form class="auth-form"
+                      data-auth-form="login"
+                      data-validate
+                      method="post">
+
+                    <div class="form-field">
+
+                        <label for="email"
+                               class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               class="form-input"
+                               placeholder="name@example.com"
+                               autocomplete="username"
+                               maxlength="254"
+                               required>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="password"
+                               class="form-label">
+                            Password
+                        </label>
+
+                        <div class="auth-password-wrapper">
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-input"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="auth-password-toggle"
+                                    data-auth-password-toggle="password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i data-lucide="eye"
+                                   class="size-5"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-options">
+
+                        <label class="auth-checkbox">
+
+                            <input type="checkbox"
+                                   name="remember"
+                                   value="1">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a href="./forgot-password.html"
+                           class="auth-link">
+
+                            Forgot password?
+
+                        </a>
+
+                    </div>
+
+                    <div class="auth-feedback"
+                         data-auth-feedback
+                         role="status"
+                         hidden></div>
+
+                    <button type="submit"
+                            class="btn ui-primary auth-submit">
+
+                        <i data-lucide="log-in"
+                           class="size-4"></i>
+
+                        <span>Sign In</span>
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="./register.html"
+                       class="auth-link">
+
+                        Sign up
+
+                    </a>
+
+                </p>
+
+            </div>
+
+            <footer class="auth-footer">
+
+    <div class="footer-centered">
+
+        <p class="footer-copyright">
+            &copy; <span data-current-year>2026</span>
+            AdminPanel. Developed by
+
+            <a
+                href="https://nguliklab.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-credit"
+            >NgulikLab</a>.
+        </p>
+
+        <span class="footer-version">
+            Version 1.0.0
+        </span>
+
+    </div>
+
+</footer>
+
+        </div>
+
+    </main>
+
+    <script src="../assets/vendor/lucide/lucide.min.js"></script>
+    <script src="../assets/js/components/ui.js"></script>
+    <script src="../assets/js/components/form.js"></script>
+    <script src="../assets/js/components/toast.js"></script>
+    <script src="../assets/js/pages/auth.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

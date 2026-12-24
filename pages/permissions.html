@@ -1,0 +1,1648 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AdminPanel - Modern Tailwind CSS Admin Dashboard Template">
+
+    <title>Permissions | AdminPanel</title>
+
+    <!-- Prevent Theme Flash -->
+    <script>
+        (() => {
+            let theme;
+
+            try {
+                theme = localStorage.getItem(
+                    'admin-template-theme'
+                );
+            } catch {}
+
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia(
+                    '(prefers-color-scheme: dark)'
+                ).matches ? 'dark' : 'light';
+            }
+
+            document.documentElement.classList.toggle(
+                'dark',
+                theme === 'dark'
+            );
+        })();
+    </script>
+
+    <script>
+        (() => {
+
+            try {
+
+                const collapsed = localStorage.getItem(
+                    'admin-template-sidebar'
+                ) === 'collapsed';
+
+                document.documentElement.classList.toggle(
+                    'sidebar-collapsed',
+                    collapsed
+                );
+
+            } catch {}
+
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         SKIP NAVIGATION
+    ====================================== -->
+
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-3 focus:text-white">
+
+        Skip to main content
+
+    </a>
+
+
+    <!-- =====================================
+         SIDEBAR OVERLAY
+    ====================================== -->
+
+    <div
+        id="sidebar-overlay"
+        class="app-overlay hidden"
+        aria-hidden="true">
+
+    </div>
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+
+    <!-- =====================================
+        APPLICATION SIDEBAR
+    ====================================== -->
+
+    <aside
+        id="app-sidebar"
+        class="app-sidebar -translate-x-full lg:translate-x-0"
+        aria-label="Sidebar">
+
+        <!-- Sidebar Header -->
+
+        <div class="app-sidebar-header">
+
+            <a href="../index.html"
+            class="flex min-w-0 items-center gap-3">
+
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-lg font-bold text-white">
+                    A
+                </div>
+
+                <div class="sidebar-brand-text min-w-0">
+
+                    <p class="truncate text-base font-semibold text-white">
+                        AdminPanel
+                    </p>
+
+                    <p class="text-xs text-slate-400">
+                        Admin Template
+                    </p>
+
+                </div>
+
+            </a>
+
+            <!-- Mobile Close -->
+
+            <button
+                type="button"
+                data-sidebar-close
+                aria-label="Close sidebar"
+                class="ml-auto flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white lg:hidden">
+
+                <i data-lucide="x" class="size-5"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Sidebar Navigation -->
+
+        <nav
+            class="app-sidebar-nav"
+            aria-label="Main navigation">
+
+
+            <!-- MAIN MENU -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+                    Main Menu
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <!-- Dashboard -->
+
+                    <li>
+
+                        <a
+                            href="../index.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Dashboard"
+                            aria-label="Dashboard">
+
+                            <i
+                                data-lucide="layout-dashboard"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Dashboard
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Users -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Users"
+                            aria-label="Users"
+                            aria-expanded="false"
+                            aria-controls="submenu-users">
+
+                            <i
+                                data-lucide="users"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Users
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-users"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./users.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Users
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./user-create.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Add User
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Nested Submenu -->
+
+                            <li>
+
+                                <button
+                                    type="button"
+                                    class="sidebar-sublink"
+                                    data-submenu-toggle
+                                    aria-expanded="false"
+                                    aria-controls="submenu-roles">
+
+                                    <span class="flex-1">
+                                        Roles & Permissions
+                                    </span>
+
+                                    <i
+                                        data-lucide="chevron-right"
+                                        class="sidebar-arrow">
+                                    </i>
+
+                                </button>
+
+                                <ul
+                                    id="submenu-roles"
+                                    class="sidebar-submenu"
+                                    hidden>
+
+                                    <li>
+
+                                        <a
+                                            href="./roles.html"
+                                            class="sidebar-sublink"
+                                            data-nav-link>
+
+                                            Roles
+
+                                        </a>
+
+                                    </li>
+
+                                    <li>
+
+                                        <a
+                                            href="./permissions.html"
+                                            class="sidebar-sublink"
+                                            data-nav-link>
+
+                                            Permissions
+
+                                        </a>
+
+                                    </li>
+
+                                </ul>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Products -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Products"
+                            aria-label="Products"
+                            aria-expanded="false"
+                            aria-controls="submenu-products">
+
+                            <i
+                                data-lucide="package"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Products
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-products"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./products.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Products
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./categories.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Categories
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./product-create.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Add Product
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Transactions -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Transactions"
+                            aria-label="Transactions"
+                            aria-expanded="false"
+                            aria-controls="submenu-transactions">
+
+                            <i
+                                data-lucide="shopping-cart"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Transactions
+                            </span>
+
+                            <span class="sidebar-badge">
+                                5
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-transactions"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./transactions.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Transactions
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./pending-orders.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Pending Orders
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Reports -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Reports"
+                            aria-label="Reports"
+                            aria-expanded="false"
+                            aria-controls="submenu-reports">
+
+                            <i
+                                data-lucide="chart-no-axes-column"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Reports
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-reports"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./sales-report.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Sales Report
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./user-report.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    User Report
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Components Group -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+
+                    Components
+
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <a
+                            href="./ui-components.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="UI Components"
+                            aria-label="UI Components">
+
+                            <i
+                                data-lucide="layers"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                UI Components
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="./forms.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Forms"
+                            aria-label="Forms">
+
+                            <i
+                                data-lucide="file-pen-line"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                Forms
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="./modals.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Modals and Toasts"
+                            aria-label="Modals and Toasts">
+
+                            <i
+                                data-lucide="panels-top-left"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                Modals &amp; Toasts
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- AUTH -->
+
+            <div class="sidebar-group">
+
+                <h2 class="sidebar-group-title">
+
+                    Pages
+
+                </h2>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <button type="button"
+                                class="sidebar-link"
+                                data-submenu-toggle
+                                data-tooltip="Authentication"
+                                aria-label="Authentication"
+                                aria-controls="submenu-auth"
+                                aria-expanded="false">
+
+                            <i data-lucide="shield-check"
+                            class="sidebar-icon"></i>
+
+                            <span class="sidebar-label">
+                                Authentication
+                            </span>
+
+                            <i data-lucide="chevron-right"
+                            class="sidebar-arrow"></i>
+
+                        </button>
+
+                        <ul id="submenu-auth"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+                                <a href="./login.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Login
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./register.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Register
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./forgot-password.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Forgot Password
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./reset-password.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Reset Password
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./verify-email.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Email Verification
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./lock-screen.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Lock Screen
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li>
+
+                        <button type="button"
+                                class="sidebar-link"
+                                data-submenu-toggle
+                                data-tooltip="System Pages"
+                                aria-label="System Pages"
+                                aria-controls="submenu-system"
+                                aria-expanded="false">
+
+                            <i data-lucide="monitor-cog"
+                            class="sidebar-icon"></i>
+
+                            <span class="sidebar-label">
+
+                                System Pages
+
+                            </span>
+
+                            <i data-lucide="chevron-right"
+                            class="sidebar-arrow"></i>
+
+                        </button>
+
+                        <ul id="submenu-system"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a href="./403.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    403 - Forbidden
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./404.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    404 - Not Found
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./500.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    500 - Server Error
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./503.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    503 - Unavailable
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./maintenance.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Maintenance
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./coming-soon.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Coming Soon
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PREFERENCES -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+                    Preferences
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <a
+                            href="./settings.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Settings"
+                            aria-label="Settings">
+
+                            <i
+                                data-lucide="settings"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Settings
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="./design-system.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Design System"
+                            aria-label="Design System">
+
+                            <i
+                                data-lucide="palette"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Design System
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+
+        <div class="app-sidebar-footer">
+
+            <div class="sidebar-footer-text">
+
+                <p class="text-xs font-medium text-slate-300">
+                    AdminPanel
+                </p>
+
+                <p class="mt-1 text-xs text-slate-400">
+                    Version 0.1.0
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         APPLICATION WRAPPER
+    ====================================== -->
+
+    <div id="app-wrapper" class="app-wrapper">
+
+
+        <!-- =================================
+             NAVBAR
+        ================================== -->
+
+        <header class="app-navbar">
+
+            <!-- NAVBAR LEFT -->
+
+            <div class="navbar-left">
+
+                <!-- Desktop Sidebar Toggle -->
+
+                <button
+                    type="button"
+                    data-sidebar-collapse
+                    aria-label="Collapse sidebar"
+                    aria-controls="app-sidebar"
+                    aria-expanded="true"
+                    class="navbar-icon-button hidden lg:inline-flex">
+
+                    <i data-lucide="panel-left-close"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- Mobile Sidebar Toggle -->
+
+                <button
+                    type="button"
+                    data-sidebar-toggle
+                    aria-label="Open sidebar"
+                    aria-controls="app-sidebar"
+                    aria-expanded="false"
+                    class="navbar-icon-button lg:hidden">
+
+                    <i data-lucide="menu"
+                    class="size-6"></i>
+
+                </button>
+
+
+                <!-- Desktop Global Search -->
+
+                <button
+                    type="button"
+                    data-search-open
+                    aria-haspopup="dialog"
+                    aria-controls="global-search"
+                    class="navbar-search">
+
+                    <i data-lucide="search"
+                    class="size-4 shrink-0"></i>
+
+                    <span class="flex-1 truncate text-left">
+                        Search anything...
+                    </span>
+
+                    <kbd class="keyboard-shortcut">
+                        Ctrl K
+                    </kbd>
+
+                </button>
+
+
+                <!-- Mobile Search -->
+
+                <button
+                    type="button"
+                    data-search-open
+                    aria-label="Search pages"
+                    aria-haspopup="dialog"
+                    aria-controls="global-search"
+                    class="navbar-icon-button md:hidden">
+
+                    <i data-lucide="search"
+                    class="size-5"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- NAVBAR RIGHT -->
+
+            <div class="navbar-right">
+
+                <!-- Theme Toggle -->
+
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                    class="navbar-icon-button">
+
+                    <i data-lucide="moon"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- Fullscreen Toggle -->
+
+                <button
+                    type="button"
+                    data-fullscreen-toggle
+                    aria-label="Enter fullscreen"
+                    class="navbar-icon-button hidden sm:inline-flex">
+
+                    <i data-lucide="maximize"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dropdown">
+
+                    <button
+                        type="button"
+                        data-dropdown-toggle
+                        aria-label="Notifications"
+                        aria-controls="notification-dropdown"
+                        aria-expanded="false"
+                        class="navbar-icon-button">
+
+                        <i data-lucide="bell"
+                        class="size-5"></i>
+
+                        <span
+                            data-notification-dot
+                            class="notification-dot">
+                        </span>
+
+                    </button>
+
+
+                    <!-- Notification Panel -->
+
+                    <div
+                        id="notification-dropdown"
+                        class="dropdown-panel notification-panel"
+                        hidden>
+
+                        <!-- Header -->
+
+                        <div class="dropdown-header">
+
+                            <div class="flex items-center
+                                        justify-between gap-3">
+
+                                <div>
+
+                                    <h2 class="text-sm font-semibold">
+                                        Notifications
+                                    </h2>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        <span data-notification-count>
+                                            3
+                                        </span>
+
+                                        unread notifications
+
+                                    </p>
+
+                                </div>
+
+                                <button
+                                    type="button"
+                                    data-notification-read-all
+                                    class="text-xs font-medium
+                                        text-primary-600
+                                        hover:underline
+                                        dark:text-primary-400">
+
+                                    Mark all as read
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Notification List -->
+
+                        <div class="notification-list">
+
+                            <!-- Notification 1 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="user-plus"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        New user registered
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        A new account has been created.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        5 minutes ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+
+                            <!-- Notification 2 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="shopping-cart"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        New order received
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        Order #ORD-1024 is pending.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        20 minutes ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+
+                            <!-- Notification 3 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="circle-check"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        System updated
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        The application is up to date.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        1 hour ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Notification Footer -->
+
+                        <div class="dropdown-footer">
+
+                            <p class="text-center text-xs
+                                    text-content-muted">
+
+                                You're viewing recent notifications.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="navbar-divider"></div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dropdown">
+
+                    <button
+                        type="button"
+                        data-dropdown-toggle
+                        aria-label="Account options"
+                        aria-controls="profile-dropdown"
+                        aria-expanded="false"
+                        class="navbar-profile">
+
+                        <div class="navbar-avatar">
+                            AD
+                        </div>
+
+                        <div class="hidden text-left lg:block">
+
+                            <p class="text-sm font-semibold">
+                                Administrator
+                            </p>
+
+                            <p class="text-xs text-content-muted">
+                                Super Admin
+                            </p>
+
+                        </div>
+
+                        <i data-lucide="chevron-down"
+                        class="hidden size-4
+                                text-content-muted sm:block"></i>
+
+                    </button>
+
+
+                    <!-- Profile Panel -->
+
+                    <div
+                        id="profile-dropdown"
+                        class="dropdown-panel w-60"
+                        hidden>
+
+                        <div class="dropdown-header">
+
+                            <p class="text-sm font-semibold">
+                                Administrator
+                            </p>
+
+                            <p class="mt-1 truncate text-xs
+                                    text-content-muted">
+
+                                admin@example.com
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="dropdown-body">
+
+                            <a
+                                href="./profile.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="user"
+                                class="size-4"></i>
+
+                                My Profile
+
+                            </a>
+
+                            <a
+                                href="./settings.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="settings"
+                                class="size-4"></i>
+
+                                Settings
+
+                            </a>
+
+                            <a
+                                href="./help.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="circle-help"
+                                class="size-4"></i>
+
+                                Help Center
+
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a
+                                href="./login.html"
+                                class="dropdown-item
+                                    dropdown-item-danger">
+
+                                <i data-lucide="log-out"
+                                class="size-4"></i>
+
+                                Logout
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        
+    <main
+        id="main-content"
+        class="app-content"
+        tabindex="-1">
+
+        <nav aria-label="Breadcrumb"
+             class="mb-5 text-sm">
+
+            <a href="../index.html"
+               class="text-content-muted">
+
+                Home
+
+            </a>
+
+            <span class="mx-2">/</span>
+
+            <span aria-current="page">
+                Permissions
+            </span>
+
+        </nav>
+
+        <section class="mb-6">
+
+            <h1 class="text-2xl font-bold">
+                Permissions
+            </h1>
+
+            <p class="mt-2 text-sm text-content-muted">
+                Manage your application data.
+            </p>
+
+        </section>
+
+        <section class="rounded-xl border border-line
+                        bg-surface p-6 shadow-sm">
+
+            <div class="flex min-h-80 flex-col
+                        items-center justify-center
+                        text-center">
+
+                <i data-lucide="construction"
+                   class="mb-4 size-12 text-content-muted">
+                </i>
+
+                <h2 class="text-lg font-semibold">
+                    Page Under Development
+                </h2>
+
+                <p class="mt-2 text-sm text-content-muted">
+                    This page will be implemented
+                    in the next development stages.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+    
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="app-footer">
+
+    <div class="footer-content">
+
+        <p class="footer-copyright">
+            &copy; <span data-current-year>2026</span>
+            AdminPanel. Developed by
+
+            <a
+                href="https://nguliklab.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-credit"
+            >NgulikLab</a>.
+        </p>
+
+        <span class="footer-version">
+            Version 1.0.0
+        </span>
+
+    </div>
+
+</footer>
+
+    </div>
+
+
+    <!-- =====================================
+         APPLICATION SCRIPT
+    ====================================== -->
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dialog
+        id="global-search"
+        class="search-dialog"
+        aria-labelledby="search-dialog-title">
+
+        <h2
+            id="search-dialog-title"
+            class="sr-only">
+
+            Search application pages
+
+        </h2>
+
+
+        <!-- Search Header -->
+
+        <div class="search-dialog-header">
+
+            <i data-lucide="search"
+            class="size-5 shrink-0 text-content-muted">
+            </i>
+
+            <input
+                type="search"
+                id="global-search-input"
+                class="search-input"
+                placeholder="Search pages..."
+                aria-label="Search application pages"
+                aria-controls="global-search-results"
+                autocomplete="off"
+                autofocus>
+
+            <button
+                type="button"
+                data-search-close
+                aria-label="Close search"
+                class="keyboard-shortcut">
+
+                Esc
+
+            </button>
+
+        </div>
+
+
+        <!-- Search Results -->
+
+        <div
+            id="global-search-results"
+            class="search-results">
+
+        </div>
+
+
+        <!-- Search Footer -->
+
+        <div class="search-dialog-footer">
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">↑</kbd>
+                <kbd class="keyboard-shortcut">↓</kbd>
+
+                Navigate
+
+            </span>
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">Enter</kbd>
+
+                Select
+
+            </span>
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">Esc</kbd>
+
+                Close
+
+            </span>
+
+        </div>
+
+    </dialog>
+
+<script src="../assets/vendor/lucide/lucide.min.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/components/dropdown.js"></script>
+<script src="../assets/js/components/search.js"></script>
+<script src="../assets/js/components/navbar.js"></script>
+<script src="../assets/js/components/ui.js"></script>
+<script src="../assets/js/components/form.js"></script>
+<script src="../assets/js/components/modal.js"></script>
+<script src="../assets/js/components/toast.js"></script>
+<script src="../assets/js/components/appearance.js"></script>
+<script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

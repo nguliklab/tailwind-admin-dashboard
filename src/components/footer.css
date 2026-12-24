@@ -1,0 +1,30 @@
+@layer components {
+
+    .footer-content {
+        @apply flex flex-col items-center justify-between
+               gap-2 text-center text-xs text-content-muted
+               sm:flex-row sm:text-left;
+    }
+
+    .footer-copyright {
+        @apply leading-relaxed;
+    }
+
+    .footer-credit {
+        @apply font-medium text-primary-600
+               transition-colors duration-200
+               hover:text-primary-700 hover:underline
+               dark:text-primary-400
+               dark:hover:text-primary-300;
+    }
+
+    .footer-version {
+        @apply shrink-0 text-xs text-content-muted;
+    }
+
+    .footer-centered {
+        @apply flex flex-col items-center justify-center
+               gap-1 text-center text-xs text-content-muted;
+    }
+
+}

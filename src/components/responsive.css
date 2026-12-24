@@ -1,0 +1,219 @@
+
+/* =========================================
+   RESPONSIVE LAYOUT REFINEMENT
+========================================= */
+
+@layer components {
+
+    /* Main layout */
+
+    .app-wrapper {
+        @apply min-w-0;
+    }
+
+    .app-content {
+        @apply min-w-0 max-w-full;
+    }
+
+    .app-navbar {
+        @apply min-w-0 gap-2 sm:gap-4;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        @apply min-w-0;
+    }
+
+    .navbar-right {
+        @apply shrink-0;
+    }
+
+    /* Reusable page header */
+
+    .page-header {
+        @apply flex flex-col gap-4
+               lg:flex-row lg:items-center
+               lg:justify-between;
+    }
+
+    .page-header-content {
+        @apply min-w-0 flex-1;
+    }
+
+    .page-title {
+        @apply break-words text-xl
+               font-bold tracking-tight
+               text-content sm:text-2xl;
+    }
+
+    .page-description {
+        @apply mt-1 text-sm leading-relaxed
+               text-content-muted;
+    }
+
+    .page-actions {
+        @apply flex flex-wrap items-center
+               gap-2 sm:gap-3;
+    }
+
+    /* Dashboard */
+
+    .dashboard-grid {
+        @apply grid min-w-0 grid-cols-1
+               gap-4 sm:grid-cols-2
+               xl:grid-cols-4 xl:gap-6;
+    }
+
+    .stat-card {
+        @apply min-w-0;
+    }
+
+    .stat-value {
+        @apply break-words text-2xl
+               sm:text-3xl;
+    }
+
+    .widget-card,
+    .chart-card {
+        @apply min-w-0 max-w-full;
+    }
+
+    .chart-container {
+        @apply relative min-w-0 w-full;
+    }
+
+    /* Tables */
+
+    .datatable-card {
+        @apply min-w-0 max-w-full;
+    }
+
+    .datatable-wrapper {
+        @apply max-w-full overflow-x-auto
+               overscroll-x-contain;
+    }
+
+    .datatable-toolbar {
+        @apply flex flex-wrap items-center
+               gap-3;
+    }
+
+    .datatable-search {
+        @apply min-w-0 w-full sm:w-auto;
+    }
+
+    .datatable-footer {
+        @apply flex flex-wrap items-center
+               justify-between gap-4;
+    }
+
+    .datatable-pagination {
+        @apply flex flex-wrap items-center
+               gap-1;
+    }
+
+    /* Forms */
+
+    .form-section,
+    .form-field {
+        @apply min-w-0;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        @apply min-w-0 max-w-full;
+    }
+
+    .form-footer {
+        @apply flex flex-wrap gap-3;
+    }
+
+    /* Standalone pages */
+
+    .auth-container,
+    .system-container {
+        @apply min-w-0;
+    }
+
+    /* Keyboard focus */
+
+    .datatable-wrapper:focus-visible {
+        @apply outline-2 outline-offset-2
+               outline-primary-500;
+    }
+
+}
+
+
+/* =========================================
+   SMALL SCREEN REFINEMENT
+========================================= */
+
+@media (max-width: 639px) {
+
+    .app-content {
+        padding: 1rem;
+    }
+
+    .app-navbar {
+        padding-inline: 0.75rem;
+    }
+
+    .page-actions > .btn {
+        flex-grow: 1;
+    }
+
+    .datatable-toolbar > select {
+        width: 100%;
+    }
+
+    .form-footer > .btn {
+        flex-grow: 1;
+    }
+
+    .auth-card {
+        padding: 1.25rem;
+    }
+
+    .system-header {
+        gap: 0.75rem;
+    }
+
+}
+
+
+/* =========================================
+   TOUCH DEVICE REFINEMENT
+========================================= */
+
+@media (pointer: coarse) {
+
+    .navbar-icon-button,
+    .auth-theme-toggle,
+    .system-theme-toggle,
+    .password-toggle,
+    .auth-password-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-sidebar,
+    .app-wrapper {
+        transition: none !important;
+    }
+
+    .skeleton {
+        animation: none !important;
+    }
+
+}

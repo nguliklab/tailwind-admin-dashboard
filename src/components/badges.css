@@ -1,0 +1,104 @@
+
+/* =========================================
+   BADGE COMPONENT
+========================================= */
+
+@layer components {
+
+    .badge {
+
+        @apply inline-flex shrink-0 items-center
+               justify-center gap-1.5
+               whitespace-nowrap rounded-full
+               border border-transparent
+               px-2.5 py-1 text-xs font-medium
+               leading-4;
+
+        background-color:
+            var(--ui-soft, var(--ui-secondary-soft));
+
+        color:
+            var(--ui-text, var(--ui-secondary-text));
+
+    }
+
+
+    /* Solid Badge */
+
+    .badge-solid {
+
+        background-color:
+            var(--ui-color, var(--ui-secondary));
+
+        color: #ffffff;
+
+    }
+
+
+    /* Outline Badge */
+
+    .badge-outline {
+
+        background-color: transparent;
+
+        border-color:
+            var(--ui-border, var(--ui-secondary-border));
+
+    }
+
+
+    /* Badge Sizes */
+
+    .badge-sm {
+
+        @apply gap-1 px-2 py-0.5 text-xs;
+
+    }
+
+
+    .badge-lg {
+
+        @apply px-3 py-1.5 text-sm;
+
+    }
+
+
+    /* Badge Shapes */
+
+    .badge-square {
+
+        @apply rounded-md;
+
+    }
+
+
+    /* Status Indicator */
+
+    .badge-dot {
+
+        @apply size-1.5 shrink-0
+               rounded-full bg-current;
+
+    }
+
+
+    /* Badge Icons */
+
+    .badge > svg,
+    .badge > [data-lucide] {
+
+        @apply size-3.5 shrink-0;
+
+    }
+
+
+    /* Counter Badge */
+
+    .badge-counter {
+
+        @apply min-w-5 justify-center
+               px-1.5 py-0.5;
+
+    }
+
+}

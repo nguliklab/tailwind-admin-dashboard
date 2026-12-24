@@ -1,0 +1,142 @@
+
+/* =========================================
+   TOAST NOTIFICATION LIBRARY
+========================================= */
+
+@layer components {
+
+    .toast-container {
+        @apply pointer-events-none fixed
+               right-4 top-20 z-[70]
+               flex w-[calc(100%-2rem)]
+               max-w-sm flex-col gap-3;
+    }
+
+    .toast {
+        @apply pointer-events-auto relative
+               overflow-hidden rounded-xl
+               border border-line bg-surface
+               text-content shadow-lg;
+        animation: toast-enter 200ms ease-out;
+    }
+
+    .toast-main {
+        @apply flex items-start gap-3 p-4;
+    }
+
+    .toast-icon {
+        @apply flex size-9 shrink-0
+               items-center justify-center
+               rounded-full;
+    }
+
+    .toast-icon > svg {
+        @apply size-5;
+    }
+
+    .toast-content {
+        @apply min-w-0 flex-1;
+    }
+
+    .toast-title {
+        @apply text-sm font-semibold
+               text-content;
+    }
+
+    .toast-message {
+        @apply mt-1 break-words text-sm
+               leading-relaxed text-content-muted;
+    }
+
+    .toast-close {
+        @apply inline-flex size-7 shrink-0
+               items-center justify-center
+               rounded-md text-content-muted
+               hover:bg-hover hover:text-content;
+    }
+
+    .toast-close > svg {
+        @apply size-4;
+    }
+
+    .toast-progress-track {
+        @apply h-1 w-full bg-app;
+    }
+
+    .toast-progress {
+        @apply h-full w-full;
+        transform-origin: left;
+        background-color: var(--toast-color);
+    }
+
+
+    /* Success */
+
+    .toast[data-variant="success"] {
+        --toast-color: #16a34a;
+    }
+
+    .toast[data-variant="success"] .toast-icon {
+        @apply bg-green-100 text-green-600
+               dark:bg-green-950 dark:text-green-400;
+    }
+
+
+    /* Error */
+
+    .toast[data-variant="danger"] {
+        --toast-color: #dc2626;
+    }
+
+    .toast[data-variant="danger"] .toast-icon {
+        @apply bg-red-100 text-red-600
+               dark:bg-red-950 dark:text-red-400;
+    }
+
+
+    /* Warning */
+
+    .toast[data-variant="warning"] {
+        --toast-color: #d97706;
+    }
+
+    .toast[data-variant="warning"] .toast-icon {
+        @apply bg-amber-100 text-amber-600
+               dark:bg-amber-950 dark:text-amber-400;
+    }
+
+
+    /* Information */
+
+    .toast[data-variant="info"] {
+        --toast-color: #2563eb;
+    }
+
+    .toast[data-variant="info"] .toast-icon {
+        @apply bg-primary-100 text-primary-600
+               dark:bg-primary-950 dark:text-primary-400;
+    }
+
+}
+
+@keyframes toast-enter {
+
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .toast {
+        animation: none;
+    }
+
+}

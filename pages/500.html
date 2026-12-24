@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots"
+          content="noindex, follow">
+
+    <meta name="description"
+          content="Something went wrong on our end. Please try again later.">
+
+    <title>500 - Internal Server Error | AdminPanel</title>
+
+    
+<script>
+    (() => {
+
+        let theme;
+
+        try {
+
+            theme = localStorage.getItem(
+                'admin-template-theme'
+            );
+
+        } catch {}
+
+        if (theme !== 'light' && theme !== 'dark') {
+
+            theme = window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches ? 'dark' : 'light';
+
+        }
+
+        document.documentElement.classList.toggle(
+            'dark',
+            theme === 'dark'
+        );
+
+    })();
+</script>
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="system-layout">
+
+        <!-- Header -->
+
+        <header class="system-header">
+
+            <a href="../index.html"
+               class="system-brand">
+
+                <span class="system-logo"
+                      aria-hidden="true">
+                    A
+                </span>
+
+                <span class="system-brand-name">
+                    AdminPanel
+                </span>
+
+            </a>
+
+            <button type="button"
+                    class="system-theme-toggle navbar-icon-button"
+                    data-theme-toggle
+                    aria-label="Switch theme"
+                    aria-pressed="false">
+
+                <i data-lucide="moon"
+                   class="size-5"
+                   aria-hidden="true"></i>
+
+            </button>
+
+        </header>
+
+        <!-- Main Content -->
+
+        <main id="main-content"
+              class="system-content"
+              tabindex="-1">
+
+            <div class="system-container">
+
+                <div class="system-icon"
+                     aria-hidden="true">
+
+                    <i data-lucide="server-crash"></i>
+
+                </div>
+
+                
+        <p class="system-code" aria-hidden="true">
+            500
+        </p>
+        
+
+                <div class="space-y-3">
+
+                    <h1 class="system-title">
+                        <span class="sr-only">Error 500: </span>Internal Server Error
+                    </h1>
+
+                    <p class="system-description">
+                        Something went wrong on our end. Please try again later.
+                    </p>
+
+                </div>
+
+                
+
+                <div class="system-actions">
+
+                    <a href="../index.html"
+                       class="btn ui-primary">
+
+                        <i data-lucide="house"
+                           aria-hidden="true"></i>
+
+                        <span>Back to Dashboard</span>
+
+                    </a>
+
+                    
+        <button type="button"
+                class="btn ui-secondary btn-outline"
+                data-system-retry>
+
+            <i data-lucide="refresh-cw"
+               aria-hidden="true"></i>
+
+            <span>Try Again</span>
+
+        </button>
+        
+
+                </div>
+
+                <p class="system-support">
+
+                    Need assistance?
+
+                    <a href="./help.html">
+                        Help Center
+                    </a>
+
+                </p>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+
+        <footer class="system-footer">
+
+    <div class="footer-centered">
+
+        <p class="footer-copyright">
+            &copy; <span data-current-year>2026</span>
+            AdminPanel. Developed by
+
+            <a
+                href="https://nguliklab.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-credit"
+            >NgulikLab</a>.
+        </p>
+
+        <span class="footer-version">
+            Version 1.0.0
+        </span>
+
+    </div>
+
+</footer>
+
+    </div>
+
+    <script src="../assets/vendor/lucide/lucide.min.js"></script>
+    <script src="../assets/js/pages/system.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

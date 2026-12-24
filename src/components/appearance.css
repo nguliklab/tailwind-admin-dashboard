@@ -1,0 +1,152 @@
+
+/* =========================================
+   APPEARANCE SETTINGS
+========================================= */
+
+@layer components {
+
+    .appearance-section {
+        @apply rounded-xl border border-line
+               bg-surface p-5 shadow-sm sm:p-6;
+    }
+
+    .appearance-title {
+        @apply text-lg font-semibold
+               text-content;
+    }
+
+    .appearance-description {
+        @apply mt-1 text-sm
+               text-content-muted;
+    }
+
+    .appearance-options {
+        @apply mt-5 grid grid-cols-1
+               gap-3 sm:grid-cols-3;
+    }
+
+    .appearance-options-two {
+        @apply mt-5 grid grid-cols-1
+               gap-3 sm:grid-cols-2;
+    }
+
+    .appearance-option {
+        @apply relative flex min-w-0
+               flex-col gap-3 rounded-xl
+               border-2 border-line bg-surface
+               p-3 text-left transition-colors
+               hover:border-primary-400;
+    }
+
+    .appearance-option.is-selected {
+        @apply border-primary-500;
+    }
+
+    .appearance-option-preview {
+        @apply flex aspect-video
+               items-center justify-center
+               overflow-hidden rounded-lg
+               bg-app;
+    }
+
+    .appearance-option-preview svg {
+        @apply h-full w-full;
+    }
+
+    .appearance-option-label {
+        @apply flex items-center gap-2
+               text-sm font-medium
+               text-content;
+    }
+
+    .appearance-check {
+        @apply ml-auto hidden size-4
+               text-primary-600
+               dark:text-primary-400;
+    }
+
+    .appearance-option.is-selected
+    .appearance-check {
+        @apply block;
+    }
+
+    .appearance-row {
+        @apply flex flex-col gap-3 py-5
+               sm:flex-row sm:items-center
+               sm:justify-between;
+    }
+
+    .appearance-row-title {
+        @apply text-sm font-medium
+               text-content;
+    }
+
+    .appearance-row-description {
+        @apply mt-1 text-sm
+               text-content-muted;
+    }
+
+    .appearance-row-control {
+        @apply w-full sm:w-48;
+    }
+
+}
+
+
+/* =========================================
+   CONTENT WIDTH
+========================================= */
+
+html[data-content-width="contained"] .app-content {
+
+    width: 100%;
+
+    max-width: 1440px;
+
+    margin-inline: auto;
+
+}
+
+
+/* =========================================
+   COMPACT DENSITY
+========================================= */
+
+html[data-density="compact"] .app-content {
+
+    padding: 0.75rem;
+
+}
+
+html[data-density="compact"] .widget-card,
+html[data-density="compact"] .stat-card,
+html[data-density="compact"] .chart-card,
+html[data-density="compact"] .form-section {
+
+    padding: 1rem;
+
+}
+
+html[data-density="compact"] .dashboard-grid,
+html[data-density="compact"] .chart-grid {
+
+    gap: 0.75rem;
+
+}
+
+html[data-density="compact"] .datatable td,
+html[data-density="compact"] .datatable th {
+
+    padding-block: 0.625rem;
+
+}
+
+@media (min-width: 1024px) {
+
+    html[data-density="compact"] .app-content {
+
+        padding: 1rem;
+
+    }
+
+}

@@ -1,0 +1,135 @@
+
+/* =========================================
+   ALERT COMPONENT
+========================================= */
+
+@layer components {
+
+    .alert {
+
+        @apply relative flex items-start
+               gap-3 rounded-xl border p-4
+               text-sm;
+
+        background-color:
+            var(--ui-soft, var(--ui-info-soft));
+
+        border-color:
+            var(--ui-border, var(--ui-info-border));
+
+        color:
+            var(--ui-text, var(--ui-info-text));
+
+    }
+
+
+    /* Alert Icon */
+
+    .alert-icon {
+
+        @apply mt-0.5 size-5 shrink-0;
+
+    }
+
+
+    /* Alert Content */
+
+    .alert-content {
+
+        @apply min-w-0 flex-1;
+
+    }
+
+
+    .alert-title {
+
+        @apply font-semibold leading-5;
+
+    }
+
+
+    .alert-description {
+
+        @apply mt-1 leading-relaxed;
+
+    }
+
+
+    /* Alert Links */
+
+    .alert-link {
+
+        @apply font-semibold underline
+               underline-offset-2;
+
+    }
+
+
+    /* Alert Actions */
+
+    .alert-actions {
+
+        @apply mt-3 flex flex-wrap
+               items-center gap-2;
+
+    }
+
+
+    /* Dismiss Button */
+
+    .alert-close {
+
+        @apply -mr-1 -mt-1 inline-flex
+               size-8 shrink-0 items-center
+               justify-center rounded-lg
+               transition-colors;
+
+    }
+
+
+    .alert-close:hover {
+
+        background-color:
+            color-mix(in srgb, currentColor 12%, transparent);
+
+    }
+
+
+    .alert-close > svg,
+    .alert-close > [data-lucide] {
+
+        @apply size-4;
+
+    }
+
+
+    /* Outline Alert */
+
+    .alert-outline {
+
+        background-color: transparent;
+
+    }
+
+
+    /* Accent Alert */
+
+    .alert-accent {
+
+        border-left-width: 4px;
+
+        border-left-color:
+            var(--ui-color, var(--ui-info));
+
+    }
+
+
+    /* Hidden State */
+
+    .alert[hidden] {
+
+        display: none !important;
+
+    }
+
+}

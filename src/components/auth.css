@@ -1,0 +1,198 @@
+
+/* =========================================
+   AUTHENTICATION LAYOUT
+========================================= */
+
+@layer components {
+
+    .auth-layout {
+        @apply relative flex min-h-dvh
+               flex-col items-center justify-center
+               bg-app px-4 py-20;
+    }
+
+    .auth-container {
+        @apply mx-auto w-full max-w-md;
+    }
+
+    .auth-card {
+        @apply rounded-2xl border border-line
+               bg-surface p-6 shadow-sm sm:p-8;
+    }
+
+    .auth-brand {
+        @apply mb-8 flex flex-col
+               items-center gap-3;
+    }
+
+    .auth-logo {
+        @apply flex size-12 items-center
+               justify-center rounded-xl
+               bg-primary-600 text-2xl
+               font-bold text-white shadow-sm;
+    }
+
+    .auth-brand-name {
+        @apply text-xl font-bold
+               tracking-tight text-content;
+    }
+
+    .auth-header {
+        @apply mb-7 space-y-2 text-center;
+    }
+
+    .auth-title {
+        @apply text-2xl font-bold
+               tracking-tight text-content;
+    }
+
+    .auth-description {
+        @apply text-sm leading-relaxed
+               text-content-muted;
+    }
+
+    .auth-form {
+        @apply space-y-5;
+    }
+
+    .auth-options {
+        @apply flex flex-wrap items-center
+               justify-between gap-3 text-sm;
+    }
+
+    .auth-link {
+        @apply font-medium text-primary-600
+               transition-colors
+               hover:text-primary-700
+               hover:underline
+               dark:text-primary-400;
+    }
+
+    .auth-submit {
+        @apply w-full justify-center;
+    }
+
+    .auth-switch {
+        @apply mt-6 text-center
+               text-sm text-content-muted;
+    }
+
+    .auth-footer {
+        @apply mt-8 text-center
+               text-xs text-content-muted;
+    }
+
+    .auth-theme-toggle {
+        @apply absolute right-4 top-4
+               inline-flex size-10
+               items-center justify-center
+               rounded-lg border border-line
+               bg-surface text-content-muted
+               shadow-sm transition-colors
+               hover:bg-hover hover:text-content;
+    }
+
+    .auth-back {
+        @apply absolute left-4 top-4
+               inline-flex items-center gap-2
+               rounded-lg px-3 py-2
+               text-sm font-medium
+               text-content-muted
+               hover:bg-surface hover:text-content;
+    }
+
+    .auth-illustration {
+        @apply mx-auto mb-5 flex size-16
+               items-center justify-center
+               rounded-full bg-primary-100
+               text-primary-600
+               dark:bg-primary-950
+               dark:text-primary-400;
+    }
+
+    .auth-avatar {
+        @apply mx-auto flex size-20
+               items-center justify-center
+               rounded-full bg-primary-100
+               text-2xl font-bold
+               text-primary-700
+               dark:bg-primary-950
+               dark:text-primary-300;
+    }
+
+    .auth-password-wrapper {
+        @apply relative;
+    }
+
+    .auth-password-wrapper input {
+        @apply pr-12;
+    }
+
+    .auth-password-toggle {
+        @apply absolute inset-y-0 right-0
+               flex w-11 items-center
+               justify-center rounded-r-lg
+               text-content-muted
+               hover:text-content;
+    }
+
+    .auth-checkbox {
+        @apply flex items-start gap-2
+               text-sm text-content-secondary;
+    }
+
+    .auth-checkbox input {
+        @apply mt-0.5 size-4 shrink-0
+               accent-primary-600;
+    }
+
+    .auth-feedback {
+        @apply rounded-lg border border-line
+               bg-app p-3 text-sm
+               text-content-secondary;
+    }
+
+    /* Password Strength */
+
+    .password-strength {
+        @apply mt-3 space-y-2;
+    }
+
+    .password-strength-track {
+        @apply grid grid-cols-4 gap-1;
+    }
+
+    .password-strength-segment {
+        @apply h-1.5 rounded-full bg-app
+               transition-colors;
+    }
+
+    .password-strength[data-level="1"]
+    .password-strength-segment.is-active {
+        @apply bg-red-500;
+    }
+
+    .password-strength[data-level="2"]
+    .password-strength-segment.is-active {
+        @apply bg-amber-500;
+    }
+
+    .password-strength[data-level="3"]
+    .password-strength-segment.is-active {
+        @apply bg-blue-500;
+    }
+
+    .password-strength[data-level="4"]
+    .password-strength-segment.is-active {
+        @apply bg-green-500;
+    }
+
+    .password-strength-label {
+        @apply text-xs text-content-muted;
+    }
+
+}
+
+.auth-feedback[hidden] {
+    display: none !important;
+}

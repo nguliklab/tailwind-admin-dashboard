@@ -1,0 +1,167 @@
+
+/* =========================================
+   SYSTEM PAGE LAYOUT
+========================================= */
+
+@layer components {
+
+    .system-layout {
+        @apply flex min-h-dvh flex-col bg-app;
+    }
+
+    .system-header {
+        @apply mx-auto flex w-full max-w-7xl
+               items-center justify-between
+               gap-4 px-4 py-5 lg:px-8;
+    }
+
+    .system-brand {
+        @apply inline-flex items-center gap-3;
+    }
+
+    .system-logo {
+        @apply flex size-10 shrink-0
+               items-center justify-center
+               rounded-xl bg-primary-600
+               text-xl font-bold text-white;
+    }
+
+    .system-brand-name {
+        @apply text-lg font-bold
+               tracking-tight text-content;
+    }
+
+    .system-content {
+        @apply flex flex-1 flex-col
+               items-center justify-center
+               px-4 py-12 sm:py-16;
+    }
+
+    .system-container {
+        @apply mx-auto w-full max-w-xl
+               space-y-6 text-center;
+    }
+
+    .system-icon {
+        @apply mx-auto flex size-24
+               items-center justify-center
+               rounded-full bg-primary-100
+               text-primary-600
+               dark:bg-primary-950
+               dark:text-primary-400
+               sm:size-28;
+    }
+
+    .system-icon svg {
+        @apply size-11 sm:size-14;
+    }
+
+    .system-code {
+        @apply text-7xl font-extrabold
+               leading-none tracking-tight
+               text-primary-600
+               dark:text-primary-400
+               sm:text-8xl lg:text-9xl;
+    }
+
+    .system-label {
+        @apply text-sm font-semibold
+               uppercase tracking-widest
+               text-primary-600
+               dark:text-primary-400;
+    }
+
+    .system-title {
+        @apply text-2xl font-bold
+               tracking-tight text-content
+               sm:text-3xl lg:text-4xl;
+    }
+
+    .system-description {
+        @apply mx-auto max-w-md
+               text-sm leading-relaxed
+               text-content-muted sm:text-base;
+    }
+
+    .system-actions {
+        @apply flex flex-wrap items-center
+               justify-center gap-3 pt-2;
+    }
+
+    .system-actions .btn {
+        @apply w-full sm:w-auto;
+    }
+
+    .system-footer {
+        @apply mx-auto w-full max-w-7xl
+               px-4 py-6 text-center
+               text-xs text-content-muted;
+    }
+
+    .system-theme-toggle {
+        @apply inline-flex size-10
+               shrink-0 items-center
+               justify-center rounded-lg
+               border border-line bg-surface
+               text-content-muted
+               transition-colors
+               hover:bg-hover
+               hover:text-content;
+    }
+
+    .system-details {
+        @apply mx-auto max-w-md
+               rounded-xl border border-line
+               bg-surface p-4 text-left
+               shadow-sm;
+    }
+
+    .system-details-title {
+        @apply mb-3 text-sm font-semibold
+               text-content;
+    }
+
+    .system-details-row {
+        @apply flex flex-wrap items-center
+               justify-between gap-2
+               py-2 text-sm;
+    }
+
+    .system-details-label {
+        @apply text-content-muted;
+    }
+
+    .system-details-value {
+        @apply break-all font-medium
+               text-content;
+    }
+
+    .system-status {
+        @apply inline-flex items-center
+               justify-center gap-2
+               rounded-full border border-line
+               bg-surface px-4 py-2
+               text-sm font-medium
+               text-content-secondary;
+    }
+
+    .system-status-dot {
+        @apply size-2 shrink-0
+               rounded-full bg-amber-500;
+    }
+
+    .system-status-dot.is-info {
+        @apply bg-primary-500;
+    }
+
+    .system-support {
+        @apply text-sm text-content-muted;
+    }
+
+    .system-support a {
+        @apply font-medium text-primary-600
+               hover:underline
+               dark:text-primary-400;
+    }
+
+}

@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Design System | AdminPanel</title>
+
+    <!-- Prevent Theme Flash -->
+    <script>
+        (() => {
+            let theme;
+
+            try {
+                theme = localStorage.getItem(
+                    'admin-template-theme'
+                );
+            } catch {}
+
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia(
+                    '(prefers-color-scheme: dark)'
+                ).matches ? 'dark' : 'light';
+            }
+
+            document.documentElement.classList.toggle(
+                'dark',
+                theme === 'dark'
+            );
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+    <main class="mx-auto max-w-7xl space-y-8 p-4 lg:p-8">
+
+        <!-- Page Header -->
+        <header class="flex flex-wrap items-center justify-between gap-4">
+
+            <div>
+
+                <p class="text-sm font-semibold text-primary-600 dark:text-primary-400">
+                    AdminPanel
+                </p>
+
+                <h1 class="mt-1 text-2xl font-bold">
+                    Design System
+                </h1>
+
+                <p class="mt-2 text-sm text-content-muted">
+                    Foundation and visual guidelines.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                data-theme-toggle
+                aria-pressed="false"
+                class="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium hover:bg-hover">
+
+                Dark Mode
+
+            </button>
+
+        </header>
+
+        <!-- Primary Colors -->
+        <section class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="mb-6 text-lg font-semibold">
+                Primary Colors
+            </h2>
+
+            <div class="grid grid-cols-3 gap-4 sm:grid-cols-6 lg:grid-cols-11">
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-50"></div>
+                    <p class="mt-2 text-xs">50</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-100"></div>
+                    <p class="mt-2 text-xs">100</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-200"></div>
+                    <p class="mt-2 text-xs">200</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-300"></div>
+                    <p class="mt-2 text-xs">300</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-400"></div>
+                    <p class="mt-2 text-xs">400</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-500"></div>
+                    <p class="mt-2 text-xs">500</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-600"></div>
+                    <p class="mt-2 text-xs">600</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-700"></div>
+                    <p class="mt-2 text-xs">700</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-800"></div>
+                    <p class="mt-2 text-xs">800</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-900"></div>
+                    <p class="mt-2 text-xs">900</p>
+                </div>
+
+                <div>
+                    <div class="h-16 rounded-lg bg-primary-950"></div>
+                    <p class="mt-2 text-xs">950</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Semantic Colors -->
+        <section class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="mb-6 text-lg font-semibold">
+                Semantic Colors
+            </h2>
+
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+
+                <div>
+                    <div class="h-20 rounded-lg bg-success"></div>
+                    <p class="mt-2 text-sm font-medium">Success</p>
+                </div>
+
+                <div>
+                    <div class="h-20 rounded-lg bg-warning"></div>
+                    <p class="mt-2 text-sm font-medium">Warning</p>
+                </div>
+
+                <div>
+                    <div class="h-20 rounded-lg bg-danger"></div>
+                    <p class="mt-2 text-sm font-medium">Danger</p>
+                </div>
+
+                <div>
+                    <div class="h-20 rounded-lg bg-info"></div>
+                    <p class="mt-2 text-sm font-medium">Info</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Typography -->
+        <section class="space-y-5 rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="text-lg font-semibold">
+                Typography
+            </h2>
+
+            <p class="text-4xl font-bold">
+                Heading 1
+            </p>
+
+            <p class="text-3xl font-bold">
+                Heading 2
+            </p>
+
+            <p class="text-2xl font-semibold">
+                Heading 3
+            </p>
+
+            <p class="text-xl font-semibold">
+                Heading 4
+            </p>
+
+            <p class="text-base">
+                Regular body text.
+            </p>
+
+            <p class="text-sm text-content-secondary">
+                Secondary text.
+            </p>
+
+            <p class="text-xs text-content-muted">
+                Small caption and additional information.
+            </p>
+
+        </section>
+
+        <!-- Buttons -->
+        <section class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="mb-6 text-lg font-semibold">
+                Buttons
+            </h2>
+
+            <div class="flex flex-wrap gap-3">
+
+                <button type="button"
+                    class="rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700">
+
+                    Primary
+
+                </button>
+
+                <button type="button"
+                    class="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium transition-colors hover:bg-hover">
+
+                    Secondary
+
+                </button>
+
+                <button type="button"
+                    class="rounded-lg bg-success px-4 py-2.5 text-sm font-medium text-white hover:bg-green-700">
+
+                    Success
+
+                </button>
+
+                <button type="button"
+                    class="rounded-lg bg-warning px-4 py-2.5 text-sm font-medium text-slate-950 hover:bg-amber-600">
+
+                    Warning
+
+                </button>
+
+                <button type="button"
+                    class="rounded-lg bg-danger px-4 py-2.5 text-sm font-medium text-white hover:bg-red-700">
+
+                    Danger
+
+                </button>
+
+                <button type="button"
+                    disabled
+                    class="rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white">
+
+                    Disabled
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Badges -->
+        <section class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="mb-6 text-lg font-semibold">
+                Badges
+            </h2>
+
+            <div class="flex flex-wrap gap-3">
+
+                <span class="rounded-full bg-success-light px-3 py-1 text-xs font-medium text-green-800">
+                    Active
+                </span>
+
+                <span class="rounded-full bg-warning-light px-3 py-1 text-xs font-medium text-amber-800">
+                    Pending
+                </span>
+
+                <span class="rounded-full bg-danger-light px-3 py-1 text-xs font-medium text-red-800">
+                    Inactive
+                </span>
+
+                <span class="rounded-full bg-info-light px-3 py-1 text-xs font-medium text-sky-800">
+                    Information
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Form Elements -->
+        <section class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+            <h2 class="mb-6 text-lg font-semibold">
+                Form Elements
+            </h2>
+
+            <div class="grid gap-5 md:grid-cols-2">
+
+                <div>
+
+                    <label for="name"
+                        class="mb-2 block text-sm font-medium">
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        class="w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-content-muted focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20">
+
+                </div>
+
+                <div>
+
+                    <label for="email"
+                        class="mb-2 block text-sm font-medium">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="name@example.com"
+                        class="w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-content-muted focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20">
+
+                </div>
+
+                <div>
+
+                    <label for="role"
+                        class="mb-2 block text-sm font-medium">
+
+                        Role
+
+                    </label>
+
+                    <select
+                        id="role"
+                        class="w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-sm">
+
+                        <option value="">Select role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="editor">Editor</option>
+                        <option value="user">User</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="status"
+                        class="mb-2 block text-sm font-medium">
+
+                        Status
+
+                    </label>
+
+                    <select
+                        id="status"
+                        class="w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-sm">
+
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistic Cards -->
+        <section class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+
+            <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+                <p class="text-sm text-content-muted">
+                    Total Users
+                </p>
+
+                <p class="mt-3 text-3xl font-bold tabular-nums">
+                    1,284
+                </p>
+
+                <p class="mt-2 text-sm text-success dark:text-green-400">
+                    +12.5% this month
+                </p>
+
+            </article>
+
+            <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+                <p class="text-sm text-content-muted">
+                    Total Orders
+                </p>
+
+                <p class="mt-3 text-3xl font-bold tabular-nums">
+                    356
+                </p>
+
+                <p class="mt-2 text-sm text-success dark:text-green-400">
+                    +8.2% this month
+                </p>
+
+            </article>
+
+            <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+                <p class="text-sm text-content-muted">
+                    Total Products
+                </p>
+
+                <p class="mt-3 text-3xl font-bold tabular-nums">
+                    128
+                </p>
+
+                <p class="mt-2 text-sm text-content-muted">
+                    12 new products
+                </p>
+
+            </article>
+
+            <article class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+
+                <p class="text-sm text-content-muted">
+                    Pending Orders
+                </p>
+
+                <p class="mt-3 text-3xl font-bold tabular-nums">
+                    24
+                </p>
+
+                <p class="mt-2 text-sm text-warning dark:text-amber-400">
+                    Needs attention
+                </p>
+
+            </article>
+
+        </section>
+
+        <footer class="footer-centered">
+
+    <div class="footer-centered">
+
+        <p class="footer-copyright">
+            &copy; <span data-current-year>2026</span>
+            AdminPanel. Developed by
+
+            <a
+                href="https://nguliklab.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-credit"
+            >NgulikLab</a>.
+        </p>
+
+        <span class="footer-version">
+            Version 1.0.0
+        </span>
+
+    </div>
+
+</footer>
+
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>
