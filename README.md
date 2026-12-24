@@ -743,6 +743,7 @@ or any other backend implementation.
 
 ---
 
+
 ## Documentation
 
 Detailed documentation is available in the `docs` directory.
@@ -754,6 +755,7 @@ Detailed documentation is available in the `docs` directory.
 | [Customization Guide](docs/customization.md) | Colors, typography, themes, and layouts |
 | [Project Structure](docs/project-structure.md) | Directory and architecture overview |
 | [Changelog](CHANGELOG.md) | Version history and notable changes |
+
 
 ---
 
