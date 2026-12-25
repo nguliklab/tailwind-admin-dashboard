@@ -610,6 +610,13 @@
 
                     </li>
 
+                    <li>
+                        <a href="./charts.html" class="sidebar-link" data-nav-link data-tooltip="Charts" aria-label="Charts">
+                            <i data-lucide="chart-no-axes-combined" class="sidebar-icon"></i>
+                            <span class="sidebar-label">Charts</span>
+                        </a>
+                    </li>
+
                 </ul>
 
             </div>
@@ -881,6 +888,32 @@
 
                 </ul>
 
+            </div>
+
+            <div class="sidebar-group">
+                <p class="sidebar-group-title">
+                    Page
+                </p>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a
+                            href="./blank.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Blank Page"
+                        >
+                            <i
+                                data-lucide="file"
+                                class="size-5 shrink-0"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span class="sidebar-link-text">
+                                Blank Page
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </div>
 
         </nav>
@@ -1389,66 +1422,162 @@
         ================================== -->
 
         
-    <main
-        id="main-content"
-        class="app-content"
-        tabindex="-1">
+        <main id="main-content" class="app-content space-y-6" tabindex="-1">
 
-        <nav aria-label="Breadcrumb"
-             class="mb-5 text-sm">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-content-muted">
+                <a href="../index.html" class="hover:text-primary-600">Home</a>
+                <i data-lucide="chevron-right" class="size-4"></i>
+                <span>Transactions</span>
+                <i data-lucide="chevron-right" class="size-4"></i>
+                <span aria-current="page" class="font-medium text-content">All Transactions</span>
+            </nav>
 
-            <a href="../index.html"
-               class="text-content-muted">
-
-                Home
-
-            </a>
-
-            <span class="mx-2">/</span>
-
-            <span aria-current="page">
-                All Transactions
-            </span>
-
-        </nav>
-
-        <section class="mb-6">
-
-            <h1 class="text-2xl font-bold">
-                All Transactions
-            </h1>
-
-            <p class="mt-2 text-sm text-content-muted">
-                Manage your application data.
-            </p>
-
-        </section>
-
-        <section class="rounded-xl border border-line
-                        bg-surface p-6 shadow-sm">
-
-            <div class="flex min-h-80 flex-col
-                        items-center justify-center
-                        text-center">
-
-                <i data-lucide="construction"
-                   class="mb-4 size-12 text-content-muted">
-                </i>
-
-                <h2 class="text-lg font-semibold">
-                    Page Under Development
-                </h2>
-
-                <p class="mt-2 text-sm text-content-muted">
-                    This page will be implemented
-                    in the next development stages.
-                </p>
-
+            <div>
+                <h1 class="text-2xl font-bold">All Transactions</h1>
+                <p class="mt-1 text-sm text-content-muted">Review payments, transaction history and payment status.</p>
             </div>
 
-        </section>
+            <section aria-label="Transaction statistics" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-xl border border-line bg-surface p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm text-content-muted">Total Transactions</p>
+                        <i data-lucide="receipt" class="size-5 text-primary-500"></i>
+                    </div>
+                    <p data-transaction-stat="total" class="mt-3 text-3xl font-bold">—</p>
+                </article>
 
-    </main>
+                <article class="rounded-xl border border-line bg-surface p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm text-content-muted">Completed</p>
+                        <i data-lucide="circle-check" class="size-5 text-green-500"></i>
+                    </div>
+                    <p data-transaction-stat="completed" class="mt-3 text-3xl font-bold">—</p>
+                </article>
+
+                <article class="rounded-xl border border-line bg-surface p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm text-content-muted">Pending</p>
+                        <i data-lucide="clock" class="size-5 text-amber-500"></i>
+                    </div>
+                    <p data-transaction-stat="pending" class="mt-3 text-3xl font-bold">—</p>
+                </article>
+
+                <article class="rounded-xl border border-line bg-surface p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm text-content-muted">Completed Revenue</p>
+                        <i data-lucide="wallet" class="size-5 text-green-500"></i>
+                    </div>
+                    <p data-transaction-stat="revenue" class="mt-3 text-2xl font-bold">—</p>
+                </article>
+            </section>
+
+            <section id="transactions-datatable" class="datatable-card" aria-label="Transaction data table">
+
+                <div class="datatable-header">
+                    <div>
+                        <h2 class="datatable-title">Transaction History</h2>
+                        <p class="datatable-description">Browse, filter and export sample payment records.</p>
+                    </div>
+                    <button type="button" data-table-export class="datatable-button" disabled>
+                        <i data-lucide="download" class="size-4"></i>
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="datatable-toolbar">
+                    <div class="datatable-search">
+                        <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-content-muted"></i>
+                        <input type="search" data-table-search class="datatable-input" aria-label="Search transactions" placeholder="Search transactions...">
+                    </div>
+                    <select data-table-filter="status" class="datatable-select" aria-label="Filter by status">
+                        <option value="">All Statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                        <option value="refunded">Refunded</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <select data-table-filter="paymentMethod" class="datatable-select" aria-label="Filter by payment method">
+                        <option value="">All Payment Methods</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cash">Cash</option>
+                        <option value="E-Wallet">E-Wallet</option>
+                    </select>
+                    <button type="button" data-table-reset class="datatable-button">
+                        <i data-lucide="rotate-ccw" class="size-4"></i>
+                        Reset
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-end gap-3 border-t border-line px-4 py-3">
+                    <label class="grid gap-1 text-sm text-content-muted">
+                        From date
+                        <input type="date" data-transaction-start class="datatable-select">
+                    </label>
+                    <label class="grid gap-1 text-sm text-content-muted">
+                        To date
+                        <input type="date" data-transaction-end class="datatable-select" aria-describedby="transactions-date-error">
+                    </label>
+                    <p id="transactions-date-error" data-transaction-date-error role="alert" class="text-sm text-red-600 dark:text-red-400" hidden>
+                        End date must be on or after the start date.
+                    </p>
+                </div>
+
+                <div class="datatable-wrapper" tabindex="0" role="region" aria-label="Scrollable transactions table">
+                    <table class="datatable">
+                        <caption class="sr-only">Sample payment transactions</caption>
+                        <thead data-table-head></thead>
+                        <tbody data-table-body></tbody>
+                    </table>
+                </div>
+
+                <div class="datatable-footer">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select data-table-page-size class="datatable-select" aria-label="Rows per page">
+                            <option value="5">5 rows</option>
+                            <option value="10" selected>10 rows</option>
+                            <option value="25">25 rows</option>
+                            <option value="50">50 rows</option>
+                        </select>
+                        <p data-table-info class="text-sm text-content-muted" aria-live="polite">Showing 0 entries</p>
+                    </div>
+                    <nav data-table-pagination class="datatable-pagination" aria-label="Table pagination"></nav>
+                </div>
+
+                <p data-table-announcement class="sr-only" role="status" aria-live="polite"></p>
+
+                <noscript>
+                    <p class="p-4 text-sm text-content-muted">Enable JavaScript to view the transaction table.</p>
+                </noscript>
+            </section>
+
+            <dialog id="transaction-details-modal" class="modal" aria-labelledby="transaction-details-title">
+                <div class="modal-header">
+                    <h2 id="transaction-details-title" class="modal-title">Transaction Details</h2>
+                    <button type="button" class="modal-close" data-modal-close aria-label="Close dialog" autofocus>
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div><dt class="text-xs text-content-muted">Transaction ID</dt><dd data-transaction-detail="id" class="mt-1 font-medium break-all"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Status</dt><dd data-transaction-detail="status" class="mt-1 font-medium"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Customer</dt><dd data-transaction-detail="customer" class="mt-1 font-medium break-all"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Email</dt><dd data-transaction-detail="email" class="mt-1 font-medium break-all"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Date</dt><dd data-transaction-detail="date" class="mt-1 font-medium"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Payment Method</dt><dd data-transaction-detail="paymentMethod" class="mt-1 font-medium"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Amount</dt><dd data-transaction-detail="amount" class="mt-1 font-semibold"></dd></div>
+                        <div><dt class="text-xs text-content-muted">Description</dt><dd data-transaction-detail="description" class="mt-1 font-medium break-words"></dd></div>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-modal-close class="btn-ui-secondary btn-outline">Close</button>
+                </div>
+            </dialog>
+
+        </main>
+
     
 
 
@@ -1490,6 +1619,22 @@
     
     
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1641,6 +1786,13 @@
 <script src="../assets/js/components/modal.js"></script>
 <script src="../assets/js/components/toast.js"></script>
 <script src="../assets/js/components/appearance.js"></script>
+
+<!-- Transactions dependencies -->
+<script src="../assets/js/components/datatable.js"></script>
+<script src="../assets/js/data/transactions-data.js"></script>
+<script src="../assets/js/pages/transactions.js"></script>
+
+<!-- Application initialization -->
 <script src="../assets/js/main.js"></script>
 
 </body>

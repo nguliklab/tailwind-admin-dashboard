@@ -797,9 +797,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (typeof UsersPage !== 'undefined') {
-
         UsersPage.init();
+    }
 
+    if (typeof ChartsPage !== 'undefined') {
+        ChartsPage.init();
+    }
+
+    if (typeof TransactionsPage !== 'undefined') {
+        TransactionsPage.init();
+    }
+
+    if (typeof PendingOrdersPage !== 'undefined') {
+        PendingOrdersPage.init();
     }
 
     if (typeof UIComponentsPage !== 'undefined') {

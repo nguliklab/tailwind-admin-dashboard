@@ -4,8 +4,9 @@
 
 ### Free Tailwind CSS Admin Dashboard Template
 
-A free and open-source admin dashboard template built with
-HTML5, Tailwind CSS v4, and Vanilla JavaScript.
+A free and open-source admin dashboard template built with HTML5, Tailwind CSS v4, and Vanilla JavaScript.
+
+Responsive page templates, reusable UI components, interactive data tables, and a dedicated gallery of 24 Chart.js examples.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -14,7 +15,9 @@ HTML5, Tailwind CSS v4, and Vanilla JavaScript.
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Responsive-Yes-success)
 
+[Live Demo](https://nguliklab.github.io/tailwind-admin-dashboard/) ·
 [Features](#features) ·
+[Available Pages](#available-pages) ·
 [Installation](#installation) ·
 [Documentation](#documentation) ·
 [Customization](#customization) ·
@@ -30,9 +33,27 @@ HTML5, Tailwind CSS v4, and Vanilla JavaScript.
 
 AdminPanel is a free, responsive admin dashboard template created by [NgulikLab](https://nguliklab.com) for developers who want to build administrative interfaces without starting from scratch.
 
-Built with HTML5, Tailwind CSS v4, and Vanilla JavaScript, it includes reusable UI components, interactive charts, a modular design system, and starter pages. No React, Vue, Angular, or jQuery is required.
+Built with HTML5, Tailwind CSS v4, and Vanilla JavaScript, AdminPanel includes reusable UI components, interactive charts, transaction and order management examples, a modular design system, and starter pages.
 
-The compiled template runs on a static web server without a frontend build step. Use it as a starting point for internal business tools, school management systems, inventory applications, e-commerce administration, or other personal and commercial projects.
+No React, Vue, Angular, or jQuery is required.
+
+Every page is provided as a regular HTML file, making it easy to understand, modify, and integrate with your preferred backend technology.
+
+AdminPanel can be used as a starting point for:
+
+- Administrative dashboards
+- Business management systems
+- School management systems
+- Inventory management systems
+- E-commerce administration
+- Customer relationship management systems
+- Internal business applications
+- SaaS dashboards
+- Personal and commercial projects
+
+The compiled template runs on a static web server without requiring a frontend build process.
+
+**[Explore the Live Demo](https://nguliklab.github.io/tailwind-admin-dashboard/)**
 
 ---
 
@@ -48,6 +69,117 @@ The compiled template runs on a static web server without a frontend build step.
 - Loading skeletons
 - Empty and error states
 - Quick action widgets
+
+### Charts Gallery
+
+AdminPanel includes a dedicated Charts Gallery containing 24 reusable Chart.js examples, separate from the dashboard analytics.
+
+#### Line and Area Charts
+
+- Basic Line Chart
+- Multi-Series Line Chart
+- Stepped Line Chart
+- Area Chart
+- Stacked Area Chart
+- Sparkline
+
+#### Bar and Distribution Charts
+
+- Vertical Bar Chart
+- Horizontal Bar Chart
+- Grouped Bar Chart
+- Stacked Bar Chart
+- Horizontal Stacked Bar Chart
+- Floating Bar Chart
+- 100% Stacked Bar Chart
+- Histogram
+- Waterfall Chart
+
+#### Circular Charts
+
+- Pie Chart
+- Doughnut Chart
+- Polar Area Chart
+- Gauge Chart / Half Doughnut Chart
+
+#### Statistical and Mixed Charts
+
+- Radar Chart
+- Scatter Chart
+- Bubble Chart
+- Bar and Line Chart
+- Dual Axis Chart
+
+### Charts Gallery Features
+
+- 24 reusable chart examples
+- Interactive tooltips
+- Interactive legends where applicable
+- View Code panels
+- Copy Code functionality
+- Randomize sample data
+- Reset sample data
+- Download charts as PNG
+- Responsive chart containers
+- Theme-aware chart labels and grid lines
+- Local Chart.js library
+- No external chart CDN required
+
+The gallery covers the eight native Chart.js chart types and common variations. Specialized charts requiring additional plugins are not included by default.
+
+### Transaction Management
+
+The All Transactions page provides a reusable interface for displaying and managing transaction records.
+
+- Transaction summary cards
+- Total transactions
+- Completed transactions
+- Pending transactions
+- Completed revenue
+- Transaction history
+- Search by transaction ID or customer
+- Payment method filters
+- Transaction status filters
+- Date range filtering
+- Column sorting
+- Pagination
+- CSV export
+- Transaction details modal
+- Editable demonstration data
+- Responsive data table
+
+### Pending Orders
+
+The Pending Orders page provides an example interface for reviewing and managing incoming orders.
+
+- Pending order statistics
+- Awaiting payment overview
+- Ready to process overview
+- Total pending order value
+- Order search
+- Payment status filtering
+- Date range filtering
+- Order details
+- Sample product information
+- Simulated order confirmation
+- Simulated order cancellation
+- CSV export
+- Dynamic summary updates
+
+Order management actions are frontend demonstrations only. They do not process real payments, issue refunds, or update a database.
+
+### Blank Page
+
+A clean starter page is included for developers who want to create custom pages without building the dashboard layout from scratch.
+
+- Shared dashboard layout
+- Responsive sidebar
+- Navigation bar
+- Breadcrumb navigation
+- Main content container
+- Footer
+- Light and dark mode support
+- Easy customization
 
 ### Navigation
 
@@ -88,6 +220,7 @@ The compiled template runs on a static web server without a frontend build step.
 - CSV export
 - Loading states
 - Empty states
+- Error states
 - Responsive horizontal scrolling
 
 ### Forms
@@ -134,9 +267,13 @@ The compiled template runs on a static web server without a frontend build step.
 
 - Modular CSS architecture
 - Reusable JavaScript controllers
+- Page-specific JavaScript controllers
+- Separate demonstration data files
 - Semantic design tokens
 - Local vendor libraries
 - Self-hosted fonts
+- Copy-ready chart examples
+- Blank HTML starter page
 - Tailwind CSS CLI integration
 - Layout synchronization scripts
 - Static template auditing
@@ -156,9 +293,12 @@ The compiled template runs on a static web server without a frontend build step.
 | Lucide Icons | Interface icons |
 | Inter Font | Typography |
 | Python | Development and release automation |
+| Node.js | Development environment |
 | NPM | Dependency management and CSS compilation |
 
 AdminPanel does not require a frontend JavaScript framework.
+
+Node.js and Python are used for development, compilation, auditing, and release automation. They are not required to run the compiled template on a static web server.
 
 ---
 
@@ -183,8 +323,8 @@ AdminPanel does not require a frontend JavaScript framework.
 
 ### Transactions
 
-- All Transactions
-- Pending Orders
+- [All Transactions](pages/transactions.html)
+- [Pending Orders](pages/pending-orders.html)
 
 ### Reports
 
@@ -197,6 +337,7 @@ AdminPanel does not require a frontend JavaScript framework.
 - UI Components
 - Forms
 - Modals and Toast Notifications
+- [Charts Gallery](pages/charts.html)
 
 ### Authentication
 
@@ -221,9 +362,9 @@ AdminPanel does not require a frontend JavaScript framework.
 - User Profile
 - Appearance Settings
 - Help Center
+- [Blank Page](pages/blank.html)
 
-> Some pages are provided as starter layouts or placeholders
-> for further application development.
+> The template includes interactive demonstrations and starter layouts. Some pages, including areas of product management, roles and permissions, and reports, remain under development. A menu item or HTML file does not necessarily indicate a complete application workflow.
 
 ---
 
@@ -240,9 +381,9 @@ AdminPanel follows a mobile-first design approach.
 | xl | 1280px | Desktop |
 | 2xl | 1536px | Widescreen |
 
-The sidebar, navigation bar, dashboard widgets, forms,
-data tables, and modal dialogs are designed to adapt
-to different screen sizes.
+The sidebar, navigation bar, dashboard widgets, charts, forms, data tables, and modal dialogs are designed to adapt to different screen sizes.
+
+The Charts Gallery uses a single-column layout on smaller screens and a two-column layout on wider screens.
 
 ---
 
@@ -250,10 +391,13 @@ to different screen sizes.
 
 AdminPanel provides two installation methods.
 
+Choose the ready-to-use distribution if you only need the compiled HTML, CSS, and JavaScript files.
+
+Choose the source installation if you want to customize the design system, rebuild Tailwind CSS, or extend the development tooling.
+
 ### Option 1 — Ready-to-Use Distribution
 
-Recommended for users who want to use the template
-without modifying its Tailwind CSS source.
+Recommended for users who want to use the template without modifying its Tailwind CSS source.
 
 1. Download the distribution package from [GitHub Releases](https://github.com/nguliklab/tailwind-admin-dashboard/releases), when available.
 2. Extract the ZIP file.
@@ -272,17 +416,17 @@ Open your browser:
 http://localhost:5500
 ```
 
-No Node.js installation or CSS compilation is required
-for the compiled distribution package.
+No Node.js installation or CSS compilation is required for the compiled distribution package.
+
+Python is only an optional way to serve the files. Any static web server can be used.
 
 ### Option 2 — Source Code Installation
 
-Recommended for developers who want to customize
-or extend AdminPanel.
+Recommended for developers who want to customize or extend AdminPanel.
 
 #### Requirements
 
-- Node.js 22 LTS or newer supported LTS
+- Node.js 22 LTS or a newer supported LTS version
 - NPM
 - Python 3
 - Git
@@ -291,13 +435,11 @@ or extend AdminPanel.
 
 #### Step 1 — Clone the Repository
 
-Clone the repository:
-
 ```bash
 git clone https://github.com/nguliklab/tailwind-admin-dashboard.git
 ```
 
-Enter the project directory.
+Enter the project directory:
 
 ```bash
 cd tailwind-admin-dashboard
@@ -315,22 +457,25 @@ npm ci
 npm run dev
 ```
 
-Tailwind CSS will watch for changes and automatically
-rebuild the stylesheet.
+Tailwind CSS will watch for changes and automatically rebuild the stylesheet.
 
 #### Step 4 — Start a Local Web Server
 
-Open another terminal.
+Open another terminal and run:
 
 ```bash
 python3 -m http.server 5500
 ```
 
-Alternatively:
+Alternatively, use:
 
 ```bash
 npm run serve
 ```
+
+If the `serve` script is available in your `package.json`.
+
+You can also use a static-server extension such as Live Server in Visual Studio Code.
 
 #### Step 5 — Open the Template
 
@@ -354,6 +499,17 @@ You can now start customizing AdminPanel.
 | `npm run audit:template` | Run the static template audit |
 | `npm run release:draft` | Generate internal preview packages |
 | `npm run release` | Generate release packages |
+| `python3 scripts/audit-template.py` | Run the HTML template audit directly |
+
+Available npm scripts may depend on the repository revision.
+
+Run the following command to display all available npm scripts:
+
+```bash
+npm run
+```
+
+Review layout synchronization and page-generation scripts before running them over customized pages to ensure that new navigation links and page content are preserved.
 
 ---
 
@@ -374,8 +530,21 @@ tailwind-admin-dashboard/
 │   │
 │   ├── js/
 │   │   ├── components/
+│   │   │
 │   │   ├── data/
+│   │   │   ├── chart-data.js
+│   │   │   ├── chart-examples.js
+│   │   │   ├── dashboard-data.js
+│   │   │   ├── users-data.js
+│   │   │   ├── transactions-data.js
+│   │   │   └── orders-data.js
+│   │   │
 │   │   ├── pages/
+│   │   │   ├── charts.js
+│   │   │   ├── transactions.js
+│   │   │   ├── pending-orders.js
+│   │   │   └── ...
+│   │   │
 │   │   └── main.js
 │   │
 │   └── vendor/
@@ -393,6 +562,10 @@ tailwind-admin-dashboard/
 │   ├── users.html
 │   ├── user-create.html
 │   ├── products.html
+│   ├── transactions.html
+│   ├── pending-orders.html
+│   ├── charts.html
+│   ├── blank.html
 │   ├── forms.html
 │   ├── modals.html
 │   ├── settings.html
@@ -443,9 +616,7 @@ tailwind-admin-dashboard/
 | `dist/` | Generated distribution |
 | `releases/` | Generated ZIP packages |
 
-The `dist/` and `releases/` directories are generated
-during the release process and are not required in
-the source repository.
+The `dist/` and `releases/` directories are generated during the release process and are not required in the source repository.
 
 ---
 
@@ -454,26 +625,176 @@ the source repository.
 Use semantic component classes to keep interfaces consistent across light and dark modes.
 
 ```html
-<button type="button" class="btn ui-primary">Save Changes</button>
-<button type="button" class="btn ui-secondary btn-outline">Cancel</button>
-<span class="badge ui-success">Active</span>
+<button type="button" class="btn ui-primary">
+    Save Changes
+</button>
+
+<button type="button" class="btn ui-secondary btn-outline">
+    Cancel
+</button>
+
+<span class="badge ui-success">
+    Active
+</span>
 ```
 
 Reusable JavaScript controllers provide interactive behavior:
 
 ```javascript
 ToastManager.success('Changes saved successfully.');
+
 ThemeManager.setTheme('dark');
+
 AppearanceManager.set('density', 'compact');
 ```
 
-Load the corresponding controllers before calling their APIs. See the [Component Documentation](docs/components.md) for form controls, alerts, modals, icons, and additional examples.
+Load the corresponding controllers before calling their APIs.
+
+See the [Component Documentation](docs/components.md) for form controls, alerts, modals, icons, and additional examples.
+
+---
+
+## Using Charts
+
+The Charts Gallery provides reusable examples that can be copied into custom pages.
+
+### Using an Existing Chart Example
+
+1. Open the Charts Gallery.
+2. Select the chart you want to use.
+3. Expand the View Code panel.
+4. Click Copy Code.
+5. Paste the example into your page.
+6. Replace the sample data with your own data.
+
+For pages inside the `pages/` directory, load the local Chart.js library before initializing your chart.
+
+```html
+<script src="../assets/vendor/chartjs/chart.umd.js"></script>
+```
+
+### Basic Chart Example
+
+```html
+<div style="position: relative; height: 300px;">
+
+    <canvas id="sales-example"></canvas>
+
+</div>
+
+<script>
+    new Chart(
+        document.getElementById('sales-example'),
+        {
+            type: 'bar',
+
+            data: {
+                labels: [
+                    'January',
+                    'February',
+                    'March'
+                ],
+
+                datasets: [{
+                    label: 'Orders',
+
+                    data: [
+                        32,
+                        51,
+                        44
+                    ],
+
+                    backgroundColor: '#3b82f6'
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        }
+    );
+</script>
+```
+
+Each chart should use a unique canvas ID.
+
+Adjust the Chart.js library path according to the location of your HTML page.
+
+The Charts Gallery controller automatically applies theme-aware styling to the gallery. Standalone copied examples can be styled independently.
+
+---
+
+## Creating a Custom Page
+
+AdminPanel provides a Blank Page that can be used as a starting point for new application pages.
+
+### Step 1 — Copy the Blank Page
+
+Copy:
+
+```text
+pages/blank.html
+```
+
+For example:
+
+```text
+pages/custom-page.html
+```
+
+### Step 2 — Update Page Information
+
+Update the following elements:
+
+- HTML document title
+- Page heading
+- Breadcrumb navigation
+- Main content
+
+### Step 3 — Add Your Content
+
+Add the components required by your application inside the main content area.
+
+You can reuse existing components, forms, tables, cards, modals, and chart examples.
+
+### Step 4 — Add Navigation
+
+Add a link to the new page in the sidebar navigation.
+
+### Step 5 — Add JavaScript if Required
+
+For pages that require custom interactive behavior, create a page-specific JavaScript controller inside:
+
+```text
+assets/js/pages/
+```
+
+For example:
+
+```text
+assets/js/pages/custom-page.js
+```
+
+Keep relative asset paths and shared layout scripts intact.
+
+If the new page introduces additional Tailwind CSS utility classes, rebuild the stylesheet:
+
+```bash
+npm run build
+```
 
 ---
 
 ## Customization
 
-Edit `src/input.css` to customize design tokens, typography, theme colors, and layout dimensions. Reusable component styles are located in `src/components/`.
+Edit `src/input.css` to customize design tokens, typography, theme colors, and layout dimensions.
+
+Reusable component styles are located in:
+
+```text
+src/components/
+```
 
 For example, update the existing primary color tokens in the Tailwind `@theme` block:
 
@@ -485,20 +806,49 @@ For example, update the existing primary color tokens in the Tailwind `@theme` b
 }
 ```
 
-Update the remaining palette and related semantic tokens for consistent results. Rebuild the stylesheet after changing source styles or adding utility classes:
+Update the remaining palette and related semantic tokens for consistent results.
+
+Rebuild the stylesheet after changing source styles or adding utility classes:
 
 ```bash
 npm run build
 ```
 
-Avoid editing the generated `assets/css/style.css` directly. See the [Customization Guide](docs/customization.md) for branding, sidebar dimensions, typography, and theme configuration.
+Avoid editing the generated `assets/css/style.css` directly, because your changes may be overwritten during the next build.
+
+See the [Customization Guide](docs/customization.md) for branding, sidebar dimensions, typography, and theme configuration.
+
+### Customize Demonstration Data
+
+AdminPanel separates demonstration data from page-specific JavaScript controllers.
+
+| Feature | Data File |
+| --- | --- |
+| Dashboard Statistics | `assets/js/data/dashboard-data.js` |
+| Dashboard Charts | `assets/js/data/chart-data.js` |
+| Charts Gallery | `assets/js/data/chart-examples.js` |
+| User Management | `assets/js/data/users-data.js` |
+| All Transactions | `assets/js/data/transactions-data.js` |
+| Pending Orders | `assets/js/data/orders-data.js` |
+
+### Customize Page Behavior
+
+| Feature | JavaScript Controller |
+| --- | --- |
+| Charts Gallery | `assets/js/pages/charts.js` |
+| All Users | `assets/js/pages/users.js` |
+| All Transactions | `assets/js/pages/transactions.js` |
+| Pending Orders | `assets/js/pages/pending-orders.js` |
+| Forms | `assets/js/pages/forms.js` |
+| Appearance Settings | `assets/js/pages/settings.js` |
+
+This approach makes it easier to modify the interface, replace demonstration data, and connect individual pages to a backend.
 
 ---
 
 ## Backend Integration
 
-AdminPanel is a frontend template and is not tied
-to any specific backend framework.
+AdminPanel is a frontend template and is not tied to any specific backend framework.
 
 It can be integrated with:
 
@@ -512,28 +862,28 @@ It can be integrated with:
 - Ruby on Rails
 - Other web application frameworks
 
-When integrating AdminPanel with a backend,
-replace demonstration data and client-side actions
-with actual application logic.
+When integrating AdminPanel with a backend, replace demonstration data and client-side actions with actual application logic.
 
 ### Laravel Integration
 
 A typical Laravel integration may involve:
 
 - Converting HTML pages into Blade templates.
-- Extracting the sidebar and navbar into Blade partials.
+- Extracting the sidebar and navigation bar into Blade partials.
+- Creating a reusable Blade layout.
 - Moving public assets into Laravel's public directory.
 - Connecting forms to Laravel routes and controllers.
 - Replacing demonstration data with database records.
 - Implementing authentication and authorization.
-- Adding server-side validation and CSRF protection.
+- Adding server-side validation.
+- Implementing CSRF protection.
+- Connecting transaction and order management interfaces to application services.
 
 AdminPanel does not include a Laravel application or any other backend implementation.
 
-If you are new to backend development, the PHP and Laravel tutorials on [NgulikLab](https://nguliklab.com) can help you build the foundations needed to turn a static template into a working application.
+If you are new to backend development, the PHP and Laravel tutorials on [NgulikLab](https://nguliklab.com) can help you build the foundations needed to turn a static HTML template into a working web application.
 
 ---
-
 
 ## Documentation
 
@@ -546,7 +896,6 @@ Detailed documentation is available in the `docs` directory.
 | [Customization Guide](docs/customization.md) | Colors, typography, themes, and layouts |
 | [Project Structure](docs/project-structure.md) | Directory and architecture overview |
 | [Changelog](CHANGELOG.md) | Version history and notable changes |
-
 
 ---
 
@@ -564,13 +913,25 @@ The compiled stylesheet is available at:
 assets/css/style.css
 ```
 
+### Template Audit
+
 Run the static template audit:
+
+```bash
+python3 scripts/audit-template.py
+```
+
+Alternatively, if the npm script is available:
 
 ```bash
 npm run audit:template
 ```
 
-Generate release packages:
+The static audit helps identify template structure and asset reference issues. It does not replace runtime JavaScript testing or browser-based interface testing.
+
+### Release Packages
+
+Generate release packages using the configured release command:
 
 ```bash
 npm run release
@@ -586,30 +947,41 @@ releases/
 └── adminpanel-source-v1.0.0.zip
 ```
 
+The package names may change according to the configured release version.
+
 ### Distribution Package
 
-The distribution package contains browser-ready
-HTML, CSS, JavaScript, fonts, vendor libraries,
-and documentation.
+The distribution package contains browser-ready files, including:
 
-It does not require Node.js or Tailwind CSS
-compilation to run.
+- HTML pages
+- Compiled CSS
+- JavaScript
+- Fonts
+- Vendor libraries
+- Documentation
+
+It does not require Node.js or Tailwind CSS compilation to run.
 
 ### Source Package
 
-The source package contains the template source,
-Tailwind CSS configuration, development scripts,
-dependencies configuration, and documentation.
+The source package contains:
 
-It is recommended for developers who want to
-customize or extend AdminPanel.
+- Template source files
+- Tailwind CSS configuration
+- CSS component source files
+- JavaScript controllers
+- Demonstration data
+- Development scripts
+- Dependency configuration
+- Documentation
+
+It is recommended for developers who want to customize or extend AdminPanel.
 
 ---
 
 ## Deployment
 
-AdminPanel can be deployed to static hosting platforms,
-including:
+AdminPanel can be deployed to static hosting platforms and traditional web servers, including:
 
 - GitHub Pages
 - Cloudflare Pages
@@ -619,12 +991,15 @@ including:
 - Nginx
 - Shared hosting
 
-Upload the compiled distribution while preserving
-the original directory structure and relative asset paths.
+Upload the compiled distribution while preserving the original directory structure and relative asset paths.
 
-For a real administrative application, implement
-server-side authentication, authorization, validation,
-and appropriate security controls before deployment.
+### GitHub Pages
+
+The live demonstration of AdminPanel is hosted using GitHub Pages.
+
+[View AdminPanel Live Demo](https://nguliklab.github.io/tailwind-admin-dashboard/)
+
+For a real administrative application, implement server-side authentication, authorization, validation, and appropriate security controls before deployment.
 
 ---
 
@@ -642,18 +1017,41 @@ AdminPanel targets modern web browsers.
 
 Internet Explorer is not supported.
 
-Browser compatibility should be verified against
-the requirements of your application.
+Browser compatibility should be verified against the requirements of your application.
 
 ---
 
 ## Roadmap
 
-See the [Changelog](CHANGELOG.md) for completed work and version history.
+AdminPanel is an ongoing open-source project focused on providing lightweight, reusable, and developer-friendly dashboard components.
+
+See the [Changelog](CHANGELOG.md) for version history and notable improvements.
+
+### Recent Development
+
+- Blank Page starter layout
+- All Transactions page
+- Pending Orders page
+- Transaction summary cards
+- Order management demonstrations
+- Transaction and order filters
+- Transaction details modal
+- CSV export
+- Dedicated Charts Gallery
+- 24 reusable Chart.js examples
+- Chart code copying
+- Randomize and reset chart data
+- Chart PNG export
+
+The live demo and published release packages may lag behind development on the main branch.
 
 ### Future Development
 
 - [ ] Complete product management pages
+- [ ] Advanced product categories
+- [ ] Complete roles and permissions demonstrations
+- [ ] Complete sales report pages
+- [ ] Complete user report pages
 - [ ] Advanced user profile
 - [ ] Invoice and billing templates
 - [ ] File manager
@@ -666,9 +1064,10 @@ See the [Changelog](CHANGELOG.md) for completed work and version history.
 - [ ] E-commerce dashboard
 - [ ] CRM dashboard
 - [ ] Expanded component documentation
+- [ ] Additional accessibility improvements
+- [ ] Additional performance improvements
 
-The roadmap may change based on community feedback
-and future development priorities.
+The roadmap may change based on community feedback and future development priorities.
 
 ---
 
@@ -684,6 +1083,8 @@ You can contribute by:
 - Improving accessibility.
 - Optimizing performance.
 - Creating reusable UI components.
+- Improving existing pages.
+- Improving browser compatibility.
 - Submitting pull requests.
 
 ### Contribution Workflow
@@ -697,17 +1098,41 @@ You can contribute by:
 7. Push your branch.
 8. Open a pull request.
 
-Example:
+Create a feature branch:
 
 ```bash
 git checkout -b feature/new-component
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Build the stylesheet:
+
+```bash
+npm run build
+```
+
+Run the template audit:
+
+```bash
+python3 scripts/audit-template.py
+```
+
+Review your changes:
+
+```bash
+git status
+git diff --check
 ```
 
 Commit your changes:
 
 ```bash
 git add .
-
 git commit -m "feat: add new component"
 ```
 
@@ -717,15 +1142,15 @@ Push your branch:
 git push origin feature/new-component
 ```
 
-Please keep contributions focused, maintainable,
-and consistent with the existing design system.
+Please keep contributions focused, maintainable, and consistent with the existing AdminPanel design system.
 
 ---
 
 ## Reporting Issues
 
-If you encounter a bug, please open an issue
-in the GitHub repository.
+If you encounter a bug, please open an issue in the GitHub repository.
+
+[Report an Issue](https://github.com/nguliklab/tailwind-admin-dashboard/issues)
 
 Include the following information:
 
@@ -735,11 +1160,10 @@ Include the following information:
 - Actual behavior.
 - Browser and operating system.
 - AdminPanel version.
+- JavaScript console errors, if applicable.
 - Screenshots, if applicable.
 
-Please avoid including passwords, API keys,
-personal information, or other sensitive data
-in public issue reports.
+Please avoid including passwords, API keys, personal information, or other sensitive data in public issue reports.
 
 ---
 
@@ -747,9 +1171,9 @@ in public issue reports.
 
 AdminPanel is a frontend dashboard template.
 
-The included authentication pages, user management
-interfaces, notifications, charts, and application
-actions are provided for demonstration purposes.
+The included authentication pages, user management interfaces, notifications, charts, transaction history, order management interfaces, and application actions are provided for demonstration purposes.
+
+Sample customer records, payment statuses, revenue values, and order actions are illustrative only.
 
 AdminPanel does not provide:
 
@@ -758,34 +1182,49 @@ AdminPanel does not provide:
 - Database integration
 - Server-side validation
 - Email delivery
+- Payment processing
+- Refund processing
 - Secure session management
 - Production-ready business logic
 
-Developers are responsible for implementing
-the necessary backend functionality and security
-controls before using AdminPanel in production.
+Developers are responsible for implementing the necessary backend functionality and security controls before using AdminPanel in production.
 
-Client-side validation must not be treated
-as a replacement for server-side validation.
+Client-side validation must not be treated as a replacement for server-side validation.
 
 ---
 
 ## Support the Project
 
-If AdminPanel saves you time or helps you learn frontend development, consider starring the repository, sharing it with other developers, reporting issues, or contributing improvements.
+AdminPanel is free and open source.
 
-You can also support ongoing maintenance and the development of new templates with a voluntary donation through my [Saweria profile (diongz)](https://saweria.co/diongz).
+If this template saves you development time or helps you learn frontend development, there are several ways you can support the project:
+
+- Star the repository on GitHub.
+- Share AdminPanel with other developers.
+- Report bugs and technical issues.
+- Suggest useful improvements.
+- Contribute to the development.
+- Improve the documentation.
+
+You can also support ongoing maintenance and the development of new free templates through a voluntary donation to my [Saweria profile (diongz)](https://saweria.co/diongz).
+
+<div align="center">
 
 [![Donate via Saweria](https://img.shields.io/badge/Donate%20via-Saweria-FFA500?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://saweria.co/diongz)
 
-Donations are optional and do not affect your rights under the MIT License. Thank you for supporting open-source development.
+</div>
+
+Every contribution is appreciated and helps support the continued development of AdminPanel and other free educational resources.
+
+Donations are completely optional and do not affect your rights under the MIT License.
+
+Thank you for supporting open-source development.
 
 ---
 
 ## Credits and Acknowledgements
 
-AdminPanel is built using the following
-open-source projects:
+AdminPanel is built using the following open-source projects:
 
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Chart.js](https://www.chartjs.org/)
@@ -793,31 +1232,23 @@ open-source projects:
 - [Inter Font](https://rsms.me/inter/)
 - [Fontsource](https://fontsource.org/)
 
-Special thanks to the open-source community
-for creating and maintaining these tools.
+Special thanks to the open-source community for creating and maintaining these tools.
 
 ---
 
 ## License
 
-AdminPanel is released under the
-[MIT License](LICENSE).
+AdminPanel is released under the [MIT License](LICENSE).
 
 See the [LICENSE](LICENSE) file for the original copyright notice.
 
-You are free to use, modify, and distribute
-AdminPanel for personal and commercial projects,
-subject to the terms of the MIT License.
+You are free to use, modify, and distribute AdminPanel for personal and commercial projects, subject to the terms of the MIT License.
 
-The original copyright notice and license notice
-must be retained in all copies or substantial
-portions of the software.
+The original copyright notice and license notice must be retained in all copies or substantial portions of the software.
 
-Third-party libraries and fonts retain
-their respective licenses.
+Third-party libraries and fonts retain their respective licenses.
 
-See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
-for additional information.
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for additional information.
 
 ---
 
@@ -827,6 +1258,10 @@ AdminPanel is developed and maintained by NgulikLab, an educational website focu
 
 The project brings together reusable frontend patterns and practical examples that developers can study, customize, and build upon.
 
+NgulikLab also publishes tutorials, learning resources, and practical guides for developers and anyone interested in improving their digital and technical skills.
+
+Visit [nguliklab.com](https://nguliklab.com) to explore more learning resources and tutorials.
+
 ---
 
 <div align="center">
@@ -835,7 +1270,11 @@ The project brings together reusable frontend patterns and practical examples th
 
 Free. Lightweight. Responsive. Developer Friendly.
 
-[MIT License](LICENSE) · [Report an Issue](https://github.com/nguliklab/tailwind-admin-dashboard/issues) · [Support via Saweria](https://saweria.co/diongz)
+[Live Demo](https://nguliklab.github.io/tailwind-admin-dashboard/) ·
+[MIT License](LICENSE) ·
+[Report an Issue](https://github.com/nguliklab/tailwind-admin-dashboard/issues) ·
+[Support via Saweria](https://saweria.co/diongz)
+
+Developed by **[NgulikLab](https://nguliklab.com)**
 
 </div>
-

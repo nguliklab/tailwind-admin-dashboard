@@ -1,0 +1,2126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="A blank starter page for building custom interfaces with AdminPanel."
+    >
+
+    <title>Charts | AdminPanel</title>
+
+    <!-- Prevent Theme Flash -->
+    <script>
+        (() => {
+            let theme;
+
+            try {
+                theme = localStorage.getItem(
+                    'admin-template-theme'
+                );
+            } catch {}
+
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia(
+                    '(prefers-color-scheme: dark)'
+                ).matches ? 'dark' : 'light';
+            }
+
+            document.documentElement.classList.toggle(
+                'dark',
+                theme === 'dark'
+            );
+        })();
+    </script>
+
+    <script>
+        (() => {
+
+            try {
+
+                const collapsed = localStorage.getItem(
+                    'admin-template-sidebar'
+                ) === 'collapsed';
+
+                document.documentElement.classList.toggle(
+                    'sidebar-collapsed',
+                    collapsed
+                );
+
+            } catch {}
+
+        })();
+    </script>
+
+    <script>
+        (() => {
+
+            try {
+
+                const settings = JSON.parse(
+
+                    localStorage.getItem(
+                        'admin-template-appearance'
+                    ) || '{}'
+
+                );
+
+                const root = document.documentElement;
+
+                root.dataset.contentWidth =
+
+                    settings.contentWidth === 'contained'
+                        ? 'contained'
+                        : 'fluid';
+
+                root.dataset.density =
+
+                    settings.density === 'compact'
+                        ? 'compact'
+                        : 'comfortable';
+
+            } catch {}
+
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         SKIP NAVIGATION
+    ====================================== -->
+
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-3 focus:text-white">
+
+        Skip to main content
+
+    </a>
+
+
+    <!-- =====================================
+         SIDEBAR OVERLAY
+    ====================================== -->
+
+    <div
+        id="sidebar-overlay"
+        class="app-overlay hidden"
+        aria-hidden="true">
+
+    </div>
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+
+    <!-- =====================================
+        APPLICATION SIDEBAR
+    ====================================== -->
+
+    <aside
+        id="app-sidebar"
+        class="app-sidebar -translate-x-full lg:translate-x-0"
+        aria-label="Sidebar">
+
+        <!-- Sidebar Header -->
+
+        <div class="app-sidebar-header">
+
+            <a href="../index.html"
+            class="flex min-w-0 items-center gap-3">
+
+                <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-lg font-bold text-white">
+                    A
+                </div>
+
+                <div class="sidebar-brand-text min-w-0">
+
+                    <p class="truncate text-base font-semibold text-white">
+                        AdminPanel
+                    </p>
+
+                    <p class="text-xs text-slate-400">
+                        Admin Template
+                    </p>
+
+                </div>
+
+            </a>
+
+            <!-- Mobile Close -->
+
+            <button
+                type="button"
+                data-sidebar-close
+                aria-label="Close sidebar"
+                class="ml-auto flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white lg:hidden">
+
+                <i data-lucide="x" class="size-5"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Sidebar Navigation -->
+
+        <nav
+            class="app-sidebar-nav"
+            aria-label="Main navigation">
+
+
+            <!-- MAIN MENU -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+                    Main Menu
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <!-- Dashboard -->
+
+                    <li>
+
+                        <a
+                            href="../index.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Dashboard"
+                            aria-label="Dashboard">
+
+                            <i
+                                data-lucide="layout-dashboard"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Dashboard
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Users -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Users"
+                            aria-label="Users"
+                            aria-expanded="false"
+                            aria-controls="submenu-users">
+
+                            <i
+                                data-lucide="users"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Users
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-users"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./users.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Users
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./user-create.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Add User
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Nested Submenu -->
+
+                            <li>
+
+                                <button
+                                    type="button"
+                                    class="sidebar-sublink"
+                                    data-submenu-toggle
+                                    aria-expanded="false"
+                                    aria-controls="submenu-roles">
+
+                                    <span class="flex-1">
+                                        Roles & Permissions
+                                    </span>
+
+                                    <i
+                                        data-lucide="chevron-right"
+                                        class="sidebar-arrow">
+                                    </i>
+
+                                </button>
+
+                                <ul
+                                    id="submenu-roles"
+                                    class="sidebar-submenu"
+                                    hidden>
+
+                                    <li>
+
+                                        <a
+                                            href="./roles.html"
+                                            class="sidebar-sublink"
+                                            data-nav-link>
+
+                                            Roles
+
+                                        </a>
+
+                                    </li>
+
+                                    <li>
+
+                                        <a
+                                            href="./permissions.html"
+                                            class="sidebar-sublink"
+                                            data-nav-link>
+
+                                            Permissions
+
+                                        </a>
+
+                                    </li>
+
+                                </ul>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Products -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Products"
+                            aria-label="Products"
+                            aria-expanded="false"
+                            aria-controls="submenu-products">
+
+                            <i
+                                data-lucide="package"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Products
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-products"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./products.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Products
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./categories.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Categories
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./product-create.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Add Product
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Transactions -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Transactions"
+                            aria-label="Transactions"
+                            aria-expanded="false"
+                            aria-controls="submenu-transactions">
+
+                            <i
+                                data-lucide="shopping-cart"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Transactions
+                            </span>
+
+                            <span class="sidebar-badge">
+                                5
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-transactions"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./transactions.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    All Transactions
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./pending-orders.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Pending Orders
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <!-- Reports -->
+
+                    <li>
+
+                        <button
+                            type="button"
+                            class="sidebar-link"
+                            data-submenu-toggle
+                            data-tooltip="Reports"
+                            aria-label="Reports"
+                            aria-expanded="false"
+                            aria-controls="submenu-reports">
+
+                            <i
+                                data-lucide="chart-no-axes-column"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Reports
+                            </span>
+
+                            <i
+                                data-lucide="chevron-right"
+                                class="sidebar-arrow">
+                            </i>
+
+                        </button>
+
+                        <ul
+                            id="submenu-reports"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a
+                                    href="./sales-report.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    Sales Report
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a
+                                    href="./user-report.html"
+                                    class="sidebar-sublink"
+                                    data-nav-link>
+
+                                    User Report
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Components Group -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+
+                    Components
+
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <a
+                            href="./ui-components.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="UI Components"
+                            aria-label="UI Components">
+
+                            <i
+                                data-lucide="layers"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                UI Components
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="./forms.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Forms"
+                            aria-label="Forms">
+
+                            <i
+                                data-lucide="file-pen-line"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                Forms
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a
+                            href="./modals.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Modals and Toasts"
+                            aria-label="Modals and Toasts">
+
+                            <i
+                                data-lucide="panels-top-left"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+
+                                Modals &amp; Toasts
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+                        <a href="./charts.html" class="sidebar-link" data-nav-link data-tooltip="Charts" aria-label="Charts">
+                            <i data-lucide="chart-no-axes-combined" class="sidebar-icon"></i>
+                            <span class="sidebar-label">Charts</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- AUTH -->
+
+            <div class="sidebar-group">
+
+                <h2 class="sidebar-group-title">
+
+                    Pages
+
+                </h2>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <button type="button"
+                                class="sidebar-link"
+                                data-submenu-toggle
+                                data-tooltip="Authentication"
+                                aria-label="Authentication"
+                                aria-controls="submenu-auth"
+                                aria-expanded="false">
+
+                            <i data-lucide="shield-check"
+                            class="sidebar-icon"></i>
+
+                            <span class="sidebar-label">
+                                Authentication
+                            </span>
+
+                            <i data-lucide="chevron-right"
+                            class="sidebar-arrow"></i>
+
+                        </button>
+
+                        <ul id="submenu-auth"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+                                <a href="./login.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Login
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./register.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Register
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./forgot-password.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Forgot Password
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./reset-password.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Reset Password
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./verify-email.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Email Verification
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./lock-screen.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Lock Screen
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li>
+
+                        <button type="button"
+                                class="sidebar-link"
+                                data-submenu-toggle
+                                data-tooltip="System Pages"
+                                aria-label="System Pages"
+                                aria-controls="submenu-system"
+                                aria-expanded="false">
+
+                            <i data-lucide="monitor-cog"
+                            class="sidebar-icon"></i>
+
+                            <span class="sidebar-label">
+
+                                System Pages
+
+                            </span>
+
+                            <i data-lucide="chevron-right"
+                            class="sidebar-arrow"></i>
+
+                        </button>
+
+                        <ul id="submenu-system"
+                            class="sidebar-submenu"
+                            hidden>
+
+                            <li>
+
+                                <a href="./403.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    403 - Forbidden
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./404.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    404 - Not Found
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./500.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    500 - Server Error
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./503.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    503 - Unavailable
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./maintenance.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Maintenance
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./coming-soon.html"
+                                class="sidebar-sublink"
+                                data-nav-link>
+
+                                    Coming Soon
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PREFERENCES -->
+
+            <div class="sidebar-group">
+
+                <p class="sidebar-group-title">
+                    Preferences
+                </p>
+
+                <ul class="sidebar-menu">
+
+                    <li>
+
+                        <a
+                            href="./settings.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Settings"
+                            aria-label="Settings">
+
+                            <i
+                                data-lucide="settings"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Settings
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="./design-system.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Design System"
+                            aria-label="Design System">
+
+                            <i
+                                data-lucide="palette"
+                                class="sidebar-icon">
+                            </i>
+
+                            <span class="sidebar-label">
+                                Design System
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="sidebar-group">
+                <p class="sidebar-group-title">
+                    Page
+                </p>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a
+                            href="./blank.html"
+                            class="sidebar-link"
+                            data-nav-link
+                            data-tooltip="Blank Page"
+                        >
+                            <i
+                                data-lucide="file"
+                                class="size-5 shrink-0"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span class="sidebar-link-text">
+                                Blank Page
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </nav>
+
+
+        <!-- Sidebar Footer -->
+
+        <div class="app-sidebar-footer">
+
+            <div class="sidebar-footer-text">
+
+                <p class="text-xs font-medium text-slate-300">
+                    AdminPanel
+                </p>
+
+                <p class="mt-1 text-xs text-slate-400">
+                    Version 0.1.0
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         APPLICATION WRAPPER
+    ====================================== -->
+
+    <div id="app-wrapper" class="app-wrapper">
+
+        
+        <!-- =====================================
+            APPLICATION NAVBAR
+        ====================================== -->
+
+        <header class="app-navbar">
+
+            <!-- NAVBAR LEFT -->
+
+            <div class="navbar-left">
+
+                <!-- Desktop Sidebar Toggle -->
+
+                <button
+                    type="button"
+                    data-sidebar-collapse
+                    aria-label="Collapse sidebar"
+                    aria-controls="app-sidebar"
+                    aria-expanded="true"
+                    class="navbar-icon-button hidden lg:inline-flex">
+
+                    <i data-lucide="panel-left-close"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- Mobile Sidebar Toggle -->
+
+                <button
+                    type="button"
+                    data-sidebar-toggle
+                    aria-label="Open sidebar"
+                    aria-controls="app-sidebar"
+                    aria-expanded="false"
+                    class="navbar-icon-button lg:hidden">
+
+                    <i data-lucide="menu"
+                    class="size-6"></i>
+
+                </button>
+
+
+                <!-- Desktop Global Search -->
+
+                <button
+                    type="button"
+                    data-search-open
+                    aria-haspopup="dialog"
+                    aria-controls="global-search"
+                    class="navbar-search">
+
+                    <i data-lucide="search"
+                    class="size-4 shrink-0"></i>
+
+                    <span class="flex-1 truncate text-left">
+                        Search anything...
+                    </span>
+
+                    <kbd class="keyboard-shortcut">
+                        Ctrl K
+                    </kbd>
+
+                </button>
+
+
+                <!-- Mobile Search -->
+
+                <button
+                    type="button"
+                    data-search-open
+                    aria-label="Search pages"
+                    aria-haspopup="dialog"
+                    aria-controls="global-search"
+                    class="navbar-icon-button md:hidden">
+
+                    <i data-lucide="search"
+                    class="size-5"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- NAVBAR RIGHT -->
+
+            <div class="navbar-right">
+
+                <!-- Theme Toggle -->
+
+                <button
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false"
+                    class="navbar-icon-button">
+
+                    <i data-lucide="moon"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- Fullscreen Toggle -->
+
+                <button
+                    type="button"
+                    data-fullscreen-toggle
+                    aria-label="Enter fullscreen"
+                    class="navbar-icon-button hidden sm:inline-flex">
+
+                    <i data-lucide="maximize"
+                    class="size-5"></i>
+
+                </button>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dropdown">
+
+                    <button
+                        type="button"
+                        data-dropdown-toggle
+                        aria-label="Notifications"
+                        aria-controls="notification-dropdown"
+                        aria-expanded="false"
+                        class="navbar-icon-button">
+
+                        <i data-lucide="bell"
+                        class="size-5"></i>
+
+                        <span
+                            data-notification-dot
+                            class="notification-dot">
+                        </span>
+
+                    </button>
+
+
+                    <!-- Notification Panel -->
+
+                    <div
+                        id="notification-dropdown"
+                        class="dropdown-panel notification-panel"
+                        hidden>
+
+                        <!-- Header -->
+
+                        <div class="dropdown-header">
+
+                            <div class="flex items-center
+                                        justify-between gap-3">
+
+                                <div>
+
+                                    <h2 class="text-sm font-semibold">
+                                        Notifications
+                                    </h2>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        <span data-notification-count>
+                                            3
+                                        </span>
+
+                                        unread notifications
+
+                                    </p>
+
+                                </div>
+
+                                <button
+                                    type="button"
+                                    data-notification-read-all
+                                    class="text-xs font-medium
+                                        text-primary-600
+                                        hover:underline
+                                        dark:text-primary-400">
+
+                                    Mark all as read
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Notification List -->
+
+                        <div class="notification-list">
+
+                            <!-- Notification 1 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="user-plus"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        New user registered
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        A new account has been created.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        5 minutes ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+
+                            <!-- Notification 2 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="shopping-cart"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        New order received
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        Order #ORD-1024 is pending.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        20 minutes ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+
+                            <!-- Notification 3 -->
+
+                            <article
+                                class="notification-item"
+                                data-notification-item
+                                data-unread="true">
+
+                                <div class="notification-icon">
+
+                                    <i data-lucide="circle-check"
+                                    class="size-5"></i>
+
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+
+                                    <p class="text-sm font-medium">
+                                        System updated
+                                    </p>
+
+                                    <p class="mt-1 text-xs
+                                            text-content-muted">
+
+                                        The application is up to date.
+
+                                    </p>
+
+                                    <p class="mt-2 text-xs
+                                            text-content-muted">
+
+                                        1 hour ago
+
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    data-unread-indicator
+                                    class="mt-2 size-2 shrink-0
+                                        rounded-full bg-primary-500">
+                                </span>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- Notification Footer -->
+
+                        <div class="dropdown-footer">
+
+                            <p class="text-center text-xs
+                                    text-content-muted">
+
+                                You're viewing recent notifications.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="navbar-divider"></div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dropdown">
+
+                    <button
+                        type="button"
+                        data-dropdown-toggle
+                        aria-label="Account options"
+                        aria-controls="profile-dropdown"
+                        aria-expanded="false"
+                        class="navbar-profile">
+
+                        <div class="navbar-avatar">
+                            AD
+                        </div>
+
+                        <div class="hidden text-left lg:block">
+
+                            <p class="text-sm font-semibold">
+                                Administrator
+                            </p>
+
+                            <p class="text-xs text-content-muted">
+                                Super Admin
+                            </p>
+
+                        </div>
+
+                        <i data-lucide="chevron-down"
+                        class="hidden size-4
+                                text-content-muted sm:block"></i>
+
+                    </button>
+
+
+                    <!-- Profile Panel -->
+
+                    <div
+                        id="profile-dropdown"
+                        class="dropdown-panel w-60"
+                        hidden>
+
+                        <div class="dropdown-header">
+
+                            <p class="text-sm font-semibold">
+                                Administrator
+                            </p>
+
+                            <p class="mt-1 truncate text-xs
+                                    text-content-muted">
+
+                                admin@example.com
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="dropdown-body">
+
+                            <a
+                                href="./profile.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="user"
+                                class="size-4"></i>
+
+                                My Profile
+
+                            </a>
+
+                            <a
+                                href="./settings.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="settings"
+                                class="size-4"></i>
+
+                                Settings
+
+                            </a>
+
+                            <a
+                                href="./help.html"
+                                class="dropdown-item">
+
+                                <i data-lucide="circle-help"
+                                class="size-4"></i>
+
+                                Help Center
+
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a
+                                href="./login.html"
+                                class="dropdown-item
+                                    dropdown-item-danger">
+
+                                <i data-lucide="log-out"
+                                class="size-4"></i>
+
+                                Logout
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+        
+        <!-- =====================================
+            DASHBOARD MAIN CONTENT
+        ====================================== -->
+
+
+        <main id="main-content" class="app-content space-y-6" tabindex="-1">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-content-muted">
+                <a href="../index.html" class="hover:text-primary-600">Home</a>
+                <i data-lucide="chevron-right" class="size-4" aria-hidden="true"></i>
+                <span>Components</span>
+                <i data-lucide="chevron-right" class="size-4" aria-hidden="true"></i>
+                <span aria-current="page" class="font-medium text-content">Charts</span>
+            </nav>
+            <header>
+                <h1 class="text-2xl font-bold">Charts</h1>
+                <p class="mt-1 text-sm text-content-muted">24 reusable Chart.js examples. Explore configurations, try sample data and copy the code into your own pages.</p>
+            </header>
+            <nav aria-label="Chart categories" class="flex flex-wrap gap-2">
+                <a href="#charts-line" class="datatable-button">Line &amp; Area Charts</a>
+                <a href="#charts-bar" class="datatable-button">Bar &amp; Distribution Charts</a>
+                <a href="#charts-circular" class="datatable-button">Circular Charts</a>
+                <a href="#charts-advanced" class="datatable-button">Statistical &amp; Mixed Charts</a>
+            </nav>
+            <p id="charts-error" role="alert" class="rounded-xl border border-line bg-surface p-4 text-sm text-red-600 dark:text-red-400" hidden></p>
+            <noscript><p class="rounded-xl border border-line bg-surface p-4">Enable JavaScript to view the chart examples.</p></noscript>
+            <div id="charts-gallery" class="space-y-8">
+                <section id="charts-line" aria-labelledby="charts-line-title" class="scroll-mt-24 space-y-4">
+                    <h2 id="charts-line-title" class="text-lg font-semibold">Line &amp; Area Charts</h2>
+                    <div class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+                        <article data-chart-id="line" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Basic Line Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Monthly trends in a single series.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-line" role="img" aria-label="Basic Line Chart: Monthly trends in a single series.">Basic Line Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Basic Line Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="multi-line" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Multi-Series Line</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare two trends across the same period.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-multi-line" role="img" aria-label="Multi-Series Line: Compare two trends across the same period.">Multi-Series Line. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Multi-Series Line example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="stepped-line" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Stepped Line</h3>
+                            <p class="mt-1 text-sm text-content-muted">Values that change in discrete steps.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-stepped-line" role="img" aria-label="Stepped Line: Values that change in discrete steps.">Stepped Line. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Stepped Line example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="area" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Area Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">A filled line emphasizes volume over time.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-area" role="img" aria-label="Area Chart: A filled line emphasizes volume over time.">Area Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Area Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="stacked-area" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Stacked Area</h3>
+                            <p class="mt-1 text-sm text-content-muted">Show cumulative contributions from two series.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-stacked-area" role="img" aria-label="Stacked Area: Show cumulative contributions from two series.">Stacked Area. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Stacked Area example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="sparkline" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Sparkline</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compact trend for a metric card.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-sparkline" role="img" aria-label="Sparkline: Compact trend for a metric card.">Sparkline. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Sparkline example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                    </div>
+                </section>
+                <section id="charts-bar" aria-labelledby="charts-bar-title" class="scroll-mt-24 space-y-4">
+                    <h2 id="charts-bar-title" class="text-lg font-semibold">Bar &amp; Distribution Charts</h2>
+                    <div class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+                        <article data-chart-id="bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Vertical Bar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare category totals.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-bar" role="img" aria-label="Vertical Bar Chart: Compare category totals.">Vertical Bar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Vertical Bar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="horizontal-bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Horizontal Bar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare categories with longer labels.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-horizontal-bar" role="img" aria-label="Horizontal Bar Chart: Compare categories with longer labels.">Horizontal Bar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Horizontal Bar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="grouped-bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Grouped Bar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare related series side by side.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-grouped-bar" role="img" aria-label="Grouped Bar Chart: Compare related series side by side.">Grouped Bar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Grouped Bar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="stacked-bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Stacked Bar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare the composition of category totals.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-stacked-bar" role="img" aria-label="Stacked Bar Chart: Compare the composition of category totals.">Stacked Bar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Stacked Bar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="horizontal-stacked" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Horizontal Stacked Bar</h3>
+                            <p class="mt-1 text-sm text-content-muted">Stack components on a horizontal axis.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-horizontal-stacked" role="img" aria-label="Horizontal Stacked Bar: Stack components on a horizontal axis.">Horizontal Stacked Bar. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Horizontal Stacked Bar example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="floating-bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Floating Bar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Display a minimum-to-maximum range.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-floating-bar" role="img" aria-label="Floating Bar Chart: Display a minimum-to-maximum range.">Floating Bar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Floating Bar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="percent-bar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">100% Stacked Bar</h3>
+                            <p class="mt-1 text-sm text-content-muted">Each category is normalized to 100%.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-percent-bar" role="img" aria-label="100% Stacked Bar: Each category is normalized to 100%.">100% Stacked Bar. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="100% Stacked Bar example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="histogram" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Histogram</h3>
+                            <p class="mt-1 text-sm text-content-muted">Count observations in equal-width bins.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-histogram" role="img" aria-label="Histogram: Count observations in equal-width bins.">Histogram. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Histogram example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="waterfall" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Waterfall Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Floating bars show increases, decreases and the final balance.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-waterfall" role="img" aria-label="Waterfall Chart: Floating bars show increases, decreases and the final balance.">Waterfall Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Waterfall Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                    </div>
+                </section>
+                <section id="charts-circular" aria-labelledby="charts-circular-title" class="scroll-mt-24 space-y-4">
+                    <h2 id="charts-circular-title" class="text-lg font-semibold">Circular Charts</h2>
+                    <div class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+                        <article data-chart-id="pie" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Pie Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Part-to-whole distribution.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-pie" role="img" aria-label="Pie Chart: Part-to-whole distribution.">Pie Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Pie Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="doughnut" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Doughnut Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">A ring with a clear central space.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-doughnut" role="img" aria-label="Doughnut Chart: A ring with a clear central space.">Doughnut Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Doughnut Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="polar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Polar Area Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare magnitudes by radial distance.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-polar" role="img" aria-label="Polar Area Chart: Compare magnitudes by radial distance.">Polar Area Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Polar Area Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="gauge" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Gauge / Half Doughnut</h3>
+                            <p class="mt-1 text-sm text-content-muted">A half-ring displaying progress towards a target.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-gauge" role="img" aria-label="Gauge / Half Doughnut: A half-ring displaying progress towards a target.">Gauge / Half Doughnut. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Gauge / Half Doughnut example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                    </div>
+                </section>
+                <section id="charts-advanced" aria-labelledby="charts-advanced-title" class="scroll-mt-24 space-y-4">
+                    <h2 id="charts-advanced-title" class="text-lg font-semibold">Statistical &amp; Mixed Charts</h2>
+                    <div class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+                        <article data-chart-id="radar" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Radar Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare performance across multiple indicators.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-radar" role="img" aria-label="Radar Chart: Compare performance across multiple indicators.">Radar Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Radar Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="scatter" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Scatter Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Relationship between two numerical variables.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-scatter" role="img" aria-label="Scatter Chart: Relationship between two numerical variables.">Scatter Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Scatter Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="bubble" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Bubble Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Position represents X and Y; radius represents size.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-bubble" role="img" aria-label="Bubble Chart: Position represents X and Y; radius represents size.">Bubble Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Bubble Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="mixed" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Bar and Line Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Compare actual and target values on a common axis.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-mixed" role="img" aria-label="Bar and Line Chart: Compare actual and target values on a common axis.">Bar and Line Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Bar and Line Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                        <article data-chart-id="dual-axis" class="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+                            <h3 class="font-semibold text-content">Dual Axis Chart</h3>
+                            <p class="mt-1 text-sm text-content-muted">Show revenue and orders with independent units.</p>
+                            <div class="relative mt-4 h-[300px] min-w-0">
+                                <canvas id="chart-dual-axis" role="img" aria-label="Dual Axis Chart: Show revenue and orders with independent units.">Dual Axis Chart. The sample data is available in View Code.</canvas>
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <button type="button" data-chart-action="randomize" class="datatable-button" disabled><i data-lucide="shuffle" class="size-4" aria-hidden="true"></i> Randomize</button>
+                                <button type="button" data-chart-action="reset" class="datatable-button" disabled><i data-lucide="rotate-ccw" class="size-4" aria-hidden="true"></i> Reset</button>
+                                <button type="button" data-chart-action="download" class="datatable-button" disabled><i data-lucide="download" class="size-4" aria-hidden="true"></i> PNG</button>
+                            </div>
+                            <details class="mt-4 rounded-lg border border-line p-3">
+                                <summary class="cursor-pointer text-sm font-medium">View Code</summary>
+                                <p class="mt-2 text-xs text-content-muted">Load Chart.js first, then paste this HTML snippet. Use a unique canvas ID.</p>
+                                <textarea data-chart-code readonly rows="10" spellcheck="false" aria-label="Dual Axis Chart example code" class="mt-3 w-full resize-y rounded-md border border-line bg-surface p-3 font-mono text-xs text-content"></textarea>
+                                <button type="button" data-chart-action="copy" class="datatable-button mt-2" disabled><i data-lucide="copy" class="size-4" aria-hidden="true"></i> Copy Code</button>
+                            </details>
+                            <p data-chart-status role="status" aria-live="polite" class="mt-2 text-xs text-content-muted"></p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="app-footer">
+
+    <div class="footer-content">
+
+        <p class="footer-copyright">
+            &copy; <span data-current-year>2026</span>
+            AdminPanel. Developed by
+
+            <a
+                href="https://nguliklab.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-credit"
+            >NgulikLab</a>.
+        </p>
+
+        <span class="footer-version">
+            Version 1.0.0
+        </span>
+
+    </div>
+
+</footer>
+
+    </div>
+
+
+    <!-- =====================================
+        GLOBAL SEARCH DIALOG
+    ====================================== -->
+
+    
+
+    <!-- =====================================
+         APPLICATION SCRIPT
+    ====================================== -->
+    
+    <!-- =====================================
+        VENDOR SCRIPTS
+    ====================================== -->
+    
+    <!-- =====================================
+        COMPONENT SCRIPTS
+    ====================================== -->
+
+    
+    
+    
+    
+    
+    
+    
+    <!-- =====================================
+        APPLICATION SCRIPT
+    ====================================== -->
+    
+
+
+
+
+<dialog
+        id="global-search"
+        class="search-dialog"
+        aria-labelledby="search-dialog-title">
+
+        <h2
+            id="search-dialog-title"
+            class="sr-only">
+
+            Search application pages
+
+        </h2>
+
+
+        <!-- Search Header -->
+
+        <div class="search-dialog-header">
+
+            <i data-lucide="search"
+            class="size-5 shrink-0 text-content-muted">
+            </i>
+
+            <input
+                type="search"
+                id="global-search-input"
+                class="search-input"
+                placeholder="Search pages..."
+                aria-label="Search application pages"
+                aria-controls="global-search-results"
+                autocomplete="off"
+                autofocus>
+
+            <button
+                type="button"
+                data-search-close
+                aria-label="Close search"
+                class="keyboard-shortcut">
+
+                Esc
+
+            </button>
+
+        </div>
+
+
+        <!-- Search Results -->
+
+        <div
+            id="global-search-results"
+            class="search-results">
+
+        </div>
+
+
+        <!-- Search Footer -->
+
+        <div class="search-dialog-footer">
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">↑</kbd>
+                <kbd class="keyboard-shortcut">↓</kbd>
+
+                Navigate
+
+            </span>
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">Enter</kbd>
+
+                Select
+
+            </span>
+
+            <span class="flex items-center gap-1">
+
+                <kbd class="keyboard-shortcut">Esc</kbd>
+
+                Close
+
+            </span>
+
+        </div>
+
+    </dialog>
+
+<script src="../assets/vendor/lucide/lucide.min.js"></script>
+<script src="../assets/js/components/sidebar.js"></script>
+<script src="../assets/js/components/dropdown.js"></script>
+<script src="../assets/js/components/search.js"></script>
+<script src="../assets/js/components/navbar.js"></script>
+<script src="../assets/js/components/ui.js"></script>
+<script src="../assets/js/components/form.js"></script>
+<script src="../assets/js/components/modal.js"></script>
+<script src="../assets/js/components/toast.js"></script>
+<script src="../assets/js/components/appearance.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.js"></script>
+<script src="../assets/js/data/chart-examples.js"></script>
+<script src="../assets/js/pages/charts.js"></script>
+<script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>
